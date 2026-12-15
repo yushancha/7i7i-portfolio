@@ -2,8 +2,8 @@
 
 单文件网站：`index.html`（内含 CSS + JS，GSAP 走 CDN）。改完推送到 `main`，Vercel 自动部署。
 
-- 玻璃版（本仓库部署）：https://portfolio-glass-yushanchas-projects.vercel.app
-- 原版（保留不动，不要覆盖）：https://portfolio-yushanchas-projects.vercel.app
+- 玻璃版（本仓库部署）：https://7i7i-portfolio-yushanchas-projects.vercel.app
+- 原版（另一个仓库 7i7i-portfolio-original）：https://portfolio-original-yushanchas-projects.vercel.app
 
 ## 给 AI 编辑器（Antigravity / Codex 等）的约束
 
@@ -23,10 +23,3 @@ git add index.html && git commit -m "优化说明" && git push
 # Vercel 自动部署，约 1 分钟后刷新玻璃版链接
 ```
 
-## 两个站，一个仓库
-
-- 根目录 `index.html` = 玻璃版 → https://portfolio-glass-yushanchas-projects.vercel.app
-- `original/index.html` = 原版 → https://portfolio-yushanchas-projects.vercel.app
-
-推送到 `main` 后两个 Vercel 项目自动部署。改哪个站就改对应文件，别改错。
-原版推送会直接更新线上原版链接，拿不准的改动先在玻璃版试。
