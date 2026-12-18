@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
 <style>
 :root{
   --black:#211A13; --white:#FFFFFF; --paper:#F5EFE3;
@@ -89,64 +89,6 @@ a{color:inherit}
 #interactiveCard{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0}
 #interactiveCard span{font-size:clamp(60px,13vw,180px);font-weight:900;letter-spacing:-3px;color:var(--ink);
   text-transform:uppercase}
-/* ============ PLAYGROUND ============ */
-#playground{background:var(--paper2);color:var(--ink);padding:130px 6vw 110px;position:relative;z-index:10}
-#playground .kick{font-size:13px;font-weight:700;letter-spacing:4px;color:var(--mut);margin-bottom:20px}
-#playground h2{font-size:clamp(34px,5vw,64px);font-weight:800;line-height:1.15;max-width:900px;letter-spacing:-1px}
-#playground h2 em{font-style:normal;border:2px solid var(--ink);border-radius:999px;padding:0 22px;white-space:nowrap}
-#bowls{display:flex;gap:5vw;justify-content:center;margin-top:70px;flex-wrap:wrap}
-canvas.bowl{background:var(--paper);border-radius:50%}
-.bowlWrap{text-align:center}
-.bowlWrap p{margin-top:16px;font-size:13px;letter-spacing:2px;color:var(--mut)}
-/* ============ CHAPTER INTRO ============ */
-#chapIntro{background:var(--black);color:var(--paper);padding:150px 6vw 130px;position:relative;overflow:hidden}
-#chapIntro .banners{margin-bottom:60px}
-#chapIntro .banners .b{display:block;overflow:hidden;margin-bottom:-8px}
-#chapIntro .banners .b>span{display:inline-block;background:var(--paper);color:var(--ink);font-size:clamp(40px,8vw,110px);
-  font-weight:900;text-transform:uppercase;letter-spacing:-2px;padding:6px 34px;border-radius:999px;
-  transform:rotate(-2deg) translateY(110%)}
-#chapIntro .banners .b:nth-child(even)>span{transform:rotate(1.5deg) translateY(110%)}
-#chapIntro p{max-width:560px;font-size:17px;opacity:.75}
-.balloon{position:absolute;bottom:-140px;border-radius:50% 50% 50% 4px;background:var(--c1);z-index:0}
-/* ============ CHAPTER ============ */
-.chapter{border-radius:54px 54px 0 0;margin-top:-54px;position:relative;color:var(--ink);z-index:5}
-.chapter .inner{padding:110px 6vw 90px}
-.ch-head{display:grid;grid-template-columns:1.2fr .8fr;gap:5vw;align-items:end;margin-bottom:70px}
-.ch-num{font-size:clamp(64px,10vw,150px);font-weight:900;letter-spacing:-3px;line-height:1}
-.ch-name{font-size:clamp(30px,4.6vw,58px);font-weight:800;text-transform:uppercase;letter-spacing:-1px;line-height:1.1}
-.ch-name .ml{display:block;overflow:hidden}.ch-name .ml>span{display:inline-block}
-.ch-desc{font-size:16px;max-width:420px;opacity:.8}
-.demoBox{background:rgba(255,255,255,.55);border:1.5px solid rgba(0,0,0,.12);border-radius:28px;
-  min-height:380px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
-  margin-bottom:80px;padding:40px}
-.examplesTitle{text-align:center;font-size:clamp(34px,5.5vw,72px);font-weight:900;text-transform:uppercase;
-  letter-spacing:-1px;margin-bottom:10px}
-.examplesSub{text-align:center;font-size:14px;letter-spacing:3px;opacity:.6;margin-bottom:0}
-/* horizontal band */
-.hwrap{overflow:hidden;position:relative}
-.htrack{display:flex;gap:34px;padding:70px 6vw 90px;width:max-content;will-change:transform}
-.hcard{width:min(420px,78vw);flex-shrink:0}
-.hcard:nth-child(even){transform:translateY(56px)}
-.hcard .tile{aspect-ratio:4/3;border-radius:22px;border:1.5px solid rgba(0,0,0,.15);background:rgba(255,255,255,.5);
-  display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
-.hcard .cap{font-size:13px;letter-spacing:1px;opacity:.65;margin-top:14px}
-/* filmstrip */
-.film{margin:0 0 80px;border-top:14px solid rgba(0,0,0,.85);border-bottom:14px solid rgba(0,0,0,.85);
-  border-image:repeating-linear-gradient(90deg,rgba(0,0,0,.85) 0 26px,transparent 26px 44px) 14;
-  padding:44px 6vw;background:rgba(255,255,255,.35);position:relative;overflow:hidden}
-.film .flabel{font-size:12px;letter-spacing:4px;font-weight:700;opacity:.6;margin-bottom:26px}
-/* ch1 compare */
-#cmp{position:relative}
-#cmpStage{position:relative;height:420px;background:rgba(255,255,255,.55);border:1.5px solid rgba(0,0,0,.12);
-  border-radius:28px;overflow:hidden;margin-bottom:26px}
-.cmpScene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:26px;opacity:0}
-.cmpScene .blk{width:110px;height:110px;border-radius:22px}
-#cmpProg{height:4px;background:rgba(0,0,0,.12);border-radius:99px;overflow:hidden;margin-bottom:14px}
-#cmpProg i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:0 50%}
-#cmpLabels{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:1px;opacity:.45}
-#cmpLabels span.on{opacity:1}
-.badge{position:absolute;top:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;
-  font-size:13px;font-weight:600;padding:8px 22px;border-radius:999px;opacity:0;white-space:nowrap}
 /* ============ WORKS ============ */
 #works{background:var(--paper2);color:var(--ink);padding:130px 6vw 140px;position:relative;z-index:5}
 #works .kick{font-size:13px;font-weight:700;letter-spacing:4px;color:var(--mut);margin-bottom:20px}
@@ -155,7 +97,7 @@ canvas.bowl{background:var(--paper);border-radius:50%}
 #works .wkSub{max-width:640px;font-size:17px;opacity:.75;margin-top:22px;line-height:1.65}
 .wkGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:64px}
 .wkCard{background:var(--paper);border:1.5px solid #E7DECF;border-radius:26px;padding:28px;display:flex;flex-direction:column;overflow:hidden}
-.wkCard .wkBar{height:10px;border-radius:99px;background:var(--wc);margin:-28px -28px 24px}
+.wkCard .wkBar{display:none;height:10px;border-radius:99px;background:var(--wc);margin:-28px -28px 24px}
 .wkCard .wkNum{font-size:13px;font-weight:700;letter-spacing:4px;color:var(--mut)}
 .wkCard h3{font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.5px;line-height:1.15;margin:10px 0 4px}
 .wkCard h3 small{display:block;font-size:12px;font-weight:600;letter-spacing:2px;color:var(--mut);margin-top:8px;text-transform:uppercase}
@@ -164,23 +106,6 @@ canvas.bowl{background:var(--paper);border-radius:50%}
 .wkCard .wkRow b{display:block;font-size:11px;letter-spacing:3px;color:var(--mut);margin-bottom:4px}
 .wkCard .wkTag{align-self:flex-start;margin-top:auto;padding-top:18px}
 .wkCard .wkTag span{font-size:12px;font-weight:700;letter-spacing:2px;border:1.5px solid var(--ink);border-radius:99px;padding:6px 14px;display:inline-block}
-/* ============ RESOURCES ============ */
-#resources{background:var(--black);color:var(--paper);border-radius:54px 54px 0 0;margin-top:-54px;position:relative;
-  z-index:6;padding:130px 6vw 100px;overflow:hidden}
-#resources .row{overflow:hidden;white-space:nowrap;margin-bottom:6px}
-#resources .row>span{display:inline-block;font-size:clamp(46px,9vw,130px);font-weight:900;text-transform:uppercase;
-  letter-spacing:-2px;will-change:transform}
-#resources .row .arr{display:inline-block;margin-left:26px;font-size:.8em}
-#resLists{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin-top:80px;position:relative}
-#resLists h4{font-size:13px;letter-spacing:4px;opacity:.5;margin-bottom:20px}
-#resLists .lrow{display:flex;align-items:center;gap:14px;font-size:clamp(18px,2.4vw,28px);
-  font-weight:700;padding:14px 0;border-bottom:1px solid #3A322A}
-#resLists a.lrow{text-decoration:none;color:var(--paper)}
-#resLists .lrow .dt{width:10px;height:10px;border-radius:50%;background:#fff;opacity:0;flex-shrink:0}
-#resLists a.lrow:hover .dt{opacity:1}
-#resLists .lrow .vw{margin-left:auto;font-size:14px;font-weight:500;opacity:0}
-#resLists a.lrow:hover .vw{opacity:.7}
-#vertTag{position:absolute;right:2vw;top:130px;writing-mode:vertical-rl;font-size:12px;letter-spacing:6px;opacity:.45}
 /* ============ FOOTER ============ */
 footer{background:var(--black);color:var(--paper);padding:40px 6vw 60px;position:relative;z-index:6}
 #wave{display:block;width:100%;height:90px;margin-top:-1px}
@@ -189,15 +114,12 @@ footer .giant{font-size:clamp(60px,12vw,170px);font-weight:900;letter-spacing:-3
 footer .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13px;opacity:.55;
   border-top:1px solid #3A322A;padding-top:26px}
 footer .meta a{text-decoration:underline}
-/* star divider */
-.starDiv{display:flex;justify-content:center;padding:0;position:relative;z-index:7;margin:-30px 0}
-.starDiv svg{width:54px;height:54px}
 /* utilities */
 .rv{will-change:transform,opacity}
 /* ============ LIQUID GLASS — per Apple HIG (materials / liquid-glass) ============
    Apple model: two layers. Glass ONLY on the functional layer that floats above
    content (top bar, pills, menu button, menu overlay). Content layer (cards,
-   demos, captions) uses standard materials, never glass. Glass has no inherent
+   captions) uses standard materials, never glass. Glass has no inherent
    color: brand color lives in the content layer (warm glows) and the material
    picks it up. Regular variant: blur 20-40px, fill 60-80%; small controls over
    rich content lean clear. Saturation boost 1.2-1.5. Scroll edge effect where
@@ -276,7 +198,7 @@ footer .meta a{text-decoration:underline}
   --c5:#f3e0d8; --c6:#f3e2e6; --c7:#eae2d2; --c8:#e0e8e2;
 }
 body{font-family:-apple-system,"SF Pro Text","Helvetica Neue",Archivo,sans-serif;letter-spacing:-.01em}
-#heroTitle .l>span,.ch-num,.examplesTitle,#works h2,#resources .row>span,footer .giant,#interactiveCard span{
+#heroTitle .l>span,#works h2,footer .giant,#interactiveCard span{
   font-family:-apple-system,"SF Pro Display",Archivo,sans-serif;font-weight:700;letter-spacing:-.02em}
 #heroLine{height:1px;background:rgba(29,29,31,.28)}
 #ring{border:1.5px solid rgba(29,29,31,.55)}
@@ -284,61 +206,209 @@ body{font-family:-apple-system,"SF Pro Text","Helvetica Neue",Archivo,sans-serif
 .pillH .bd{border-width:1.5px;border-color:rgba(29,29,31,.4)}
 .pillH .str{background:rgba(29,29,31,.4)}
 #heroCap{color:var(--mut);opacity:1;letter-spacing:.02em}
-#playground{padding:160px 6vw 130px}
 #works{padding:160px 6vw 160px}
 
-/* ============ APPLE MINIMAL — inner chapters ============
-   Chapter tiles go near-neutral (Apple light/parchment tiles with a faint hue
-   memory), demo surfaces become standard-material frosted cards: thicker fill,
-   hairline border, soft shadow, top highlight. Type: semibold, Apple body
-   metrics. Structure/content untouched. Revert: delete this block. */
-:root{
-  --c1:#eceaf2; --c2:#e9efe9; --c3:#f2eee1; --c4:#e8edee;
-  --c5:#f4ebe6; --c6:#f4eaec; --c7:#efe9dc; --c8:#e9efe9;
-}
-.chapter .inner{padding:130px 6vw 110px}
-.ch-name{font-family:-apple-system,"SF Pro Display",Archivo,sans-serif;font-weight:700;letter-spacing:-.02em}
-.ch-desc{font-size:17px;line-height:1.47;color:var(--mut);opacity:1}
-.demoBox,#cmpStage{background:rgba(255,255,255,.66);
-  -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);
-  border:1px solid rgba(255,255,255,.9);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 24px 54px rgba(29,29,31,.09), 0 2px 8px rgba(29,29,31,.05)}
-.hcard .tile{background:rgba(255,255,255,.6);
-  -webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
-  border:1px solid rgba(255,255,255,.9);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 18px 40px rgba(29,29,31,.08)}
-.hcard .cap{color:var(--mut);opacity:1}
-.examplesSub{color:var(--mut);opacity:1;letter-spacing:2px}
-.balloon{opacity:.5;filter:blur(3px)}
+/* ============ INNER PAGES — intro / works / about ============
+   Apple-minimal content layer: warm glows under standard-material cards,
+   glass stays on the functional layer only (top bar / pills / menu). */
+#intro{background:
+  radial-gradient(50vw 50vw at 8% 0%, rgba(245,176,65,.30), rgba(245,176,65,0) 62%),
+  radial-gradient(46vw 46vw at 94% 90%, rgba(228,87,46,.22), rgba(228,87,46,0) 64%),
+  var(--paper);
+  color:var(--ink);padding:150px 6vw 40px;position:relative;z-index:5}
+#intro .kick,#works .kick{font-size:13px;font-weight:700;letter-spacing:4px;color:var(--mut);margin-bottom:22px}
+#intro h2{font-size:clamp(30px,4.6vw,58px);font-weight:700;line-height:1.28;letter-spacing:-.02em;max-width:980px}
+#intro h2 em{font-style:normal;color:var(--accent)}
+#intro .introSub{max-width:640px;font-size:17px;line-height:1.65;color:var(--mut);margin-top:26px}
+#works h2 .zh{display:block}
+.wkCard h3{word-break:keep-all}
+.wkCard .wkPitch{color:var(--ink)}
+footer{border-radius:54px 54px 0 0;margin-top:0;padding:110px 6vw 60px}
+footer .aboutKick{font-size:13px;font-weight:700;letter-spacing:4px;opacity:.5;margin-bottom:18px}
+footer .aboutLine{max-width:640px;font-size:17px;line-height:1.65;opacity:.75;margin-bottom:8px}
+footer .giant{text-transform:none}
+footer .meta{margin-top:50px}
+footer .meta a{word-break:break-all}
 @media(prefers-reduced-transparency:reduce){
-  .demoBox,#cmpStage,.hcard .tile{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .wkCard{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @media(max-width:860px){
-  .ch-head{grid-template-columns:1fr}
   .wkGrid{grid-template-columns:1fr}
-  #resLists{grid-template-columns:1fr}
-  #vertTag{display:none}
   #chapPill{display:none}
-  .htrack{padding:50px 6vw 70px}
+  #intro{padding:120px 6vw 20px}
+  #works{padding:110px 6vw 110px}
+  footer{padding:90px 6vw 50px;border-radius:36px 36px 0 0}
+  #topbar{padding:14px 16px;gap:10px}
+  #menu a{font-size:clamp(28px,9vw,44px)}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* ============ REAL WORK — covers + portfolio chapters (2026-12-18) ============
+   图片全部来自齐雅轩作品集完整版原图直贴，不重新生成。
+   图位约定：assets/covers/<slug>.jpg、assets/pages/p<页码三位>.jpg
+   图未到位时显示带页码的占位块，JS 探测到图后自动替换。 */
+.wkCover{margin:-28px -28px 22px;aspect-ratio:16/10;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--wc),rgba(255,255,255,.55));display:flex;align-items:center;justify-content:center}
+.wkCover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.wkCover .slotTag{font-size:12px;font-weight:700;letter-spacing:3px;color:rgba(29,29,31,.55);
+  border:1.5px dashed rgba(29,29,31,.35);border-radius:99px;padding:7px 16px;background:rgba(255,255,255,.35)}
+.wkCover.loaded .slotTag{display:none}
+#portfolio{background:
+  radial-gradient(52vw 52vw at 96% 0%, rgba(92,174,250,.20), rgba(92,174,250,0) 62%),
+  radial-gradient(50vw 50vw at 0% 88%, rgba(39,130,91,.16), rgba(39,130,91,0) 64%),
+  var(--paper);color:var(--ink);padding:150px 6vw 150px;position:relative;z-index:5}
+#portfolio .kick{font-size:13px;font-weight:700;letter-spacing:4px;color:var(--mut);margin-bottom:22px}
+#portfolio h2{font-size:clamp(36px,6vw,80px);font-weight:700;line-height:1.05;letter-spacing:-.02em;max-width:1000px}
+#portfolio h2 em{font-style:normal;color:var(--accent)}
+#portfolio .pfSub{max-width:680px;font-size:17px;line-height:1.65;color:var(--mut);margin-top:24px}
+/* 无缝滚动条：内容复制两份，translateX -50% 循环 */
+.marquee{overflow:hidden;margin:64px -6vw 0;border-top:1px solid rgba(29,29,31,.14);border-bottom:1px solid rgba(29,29,31,.14);padding:16px 0}
+.marquee .track{display:flex;width:max-content;animation:mq 36s linear infinite}
+.marquee span{font-size:15px;font-weight:700;letter-spacing:4px;white-space:nowrap;padding-right:48px;color:var(--mut)}
+.marquee b{color:var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.chapter{margin-top:110px}
+.chapter .chHead{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap;border-bottom:1.5px solid rgba(29,29,31,.8);padding-bottom:20px}
+.chapter .chNum{font-size:15px;font-weight:800;letter-spacing:4px;color:var(--accent)}
+.chapter h3{font-size:clamp(28px,4vw,48px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.chapter .chMeta{margin-left:auto;font-size:13px;font-weight:600;letter-spacing:2px;color:var(--mut)}
+.chapter .chDesc{max-width:680px;font-size:16px;line-height:1.65;color:var(--mut);margin-top:20px}
+.chapter .subHead{display:flex;align-items:baseline;gap:16px;margin:56px 0 22px;flex-wrap:wrap}
+.chapter .subHead h4{font-size:clamp(20px,2.6vw,28px);font-weight:700;letter-spacing:-.01em}
+.chapter .subHead .subMeta{font-size:12px;font-weight:700;letter-spacing:3px;color:var(--mut)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gal figure{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;margin:0;
+  background:linear-gradient(135deg,var(--gc,#e8e2d4),rgba(255,255,255,.6));
+  border:1px solid rgba(255,255,255,.8);box-shadow:0 12px 32px rgba(33,26,19,.08)}
+.gal figure.wide{grid-column:span 2}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.gal figure.loaded{cursor:zoom-in}
+.gal figure.loaded:hover img{transform:scale(1.035)}
+.gal figcaption{position:absolute;left:14px;bottom:12px;z-index:2;font-size:11px;font-weight:700;letter-spacing:3px;
+  color:var(--ink);background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.85);border-radius:99px;padding:5px 12px}
+.gal .slotTag{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;letter-spacing:3px;color:rgba(29,29,31,.5)}
+.gal figure.loaded .slotTag{display:none}
+#lightbox{position:fixed;inset:0;z-index:500;background:rgba(20,20,22,.86);display:none;
+  align-items:center;justify-content:center;padding:4vmin;cursor:zoom-out}
+#lightbox.open{display:flex}
+#lightbox img{max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#lightbox .lbCap{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:#fff;
+  font-size:12px;font-weight:700;letter-spacing:3px;opacity:.85;white-space:nowrap}
+@media(max-width:860px){
+  #portfolio{padding:110px 6vw 110px}
+  .gal{grid-template-columns:1fr}
+  .gal figure.wide{grid-column:span 1}
+  .chapter{margin-top:80px}
+  .chapter .chMeta{margin-left:0;width:100%}
+  .marquee{margin-left:-6vw;margin-right:-6vw}
+}
+@media(prefers-reduced-motion:reduce){ .marquee .track{animation:none} .gal img{transition:none} }
+
+/* ============ CATALOG — 目录式展开 (2026-12-18 用户定) ============ */
+.cat{margin-top:0;border-bottom:1.5px solid rgba(29,29,31,.8)}
+.cat:first-of-type{border-top:1.5px solid rgba(29,29,31,.8);margin-top:70px}
+.catHead{width:100%;display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:none;border:none;
+  cursor:pointer;font-family:inherit;color:var(--ink);text-align:left;padding:34px 4px}
+.catHead .chNum{font-size:15px;font-weight:800;letter-spacing:4px;color:var(--accent)}
+.catHead .catTitle{font-size:clamp(28px,4.4vw,52px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.catHead .chMeta{margin-left:auto;font-size:13px;font-weight:600;letter-spacing:2px;color:var(--mut)}
+.catHead .catIcon{flex:none;width:44px;height:44px;border:1.5px solid rgba(29,29,31,.4);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:400;line-height:1;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
+.cat.open .catIcon{transform:rotate(45deg);background:var(--ink);color:var(--paper)}
+.catHead:hover .catTitle{opacity:.65}
+.catPanel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.8,.2,1)}
+.cat.open .catPanel{grid-template-rows:1fr}
+.catInner{overflow:hidden;min-height:0}
+.catInner .chDesc{max-width:680px;font-size:16px;line-height:1.65;color:var(--mut);margin:2px 0 26px}
+.catInner .gal{padding-bottom:44px}
+.subTabs{display:flex;gap:12px;flex-wrap:wrap;margin:4px 0 28px}
+.subTab{font-family:inherit;cursor:pointer;font-size:16px;font-weight:700;letter-spacing:1px;
+  border:1.5px solid rgba(29,29,31,.4);border-radius:99px;padding:11px 28px;background:transparent;color:var(--ink);
+  transition:background .3s,color .3s,border-color .3s}
+.subTab:hover{border-color:var(--ink)}
+.subTab.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.subPanel[hidden]{display:none}
+@media(max-width:860px){
+  .catHead{padding:26px 2px;gap:14px}
+  .catHead .chMeta{margin-left:0;width:100%;order:4}
+  .catHead .catIcon{margin-left:auto;width:38px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){ .catPanel,.catHead .catIcon{transition:none} }
+
+/* ============ LARGE WORK IMAGES — 展开大图 (2026-12-18 用户定) ============
+   目录展开后作品接近满宽大图纵向排，像展开PDF一样看清，不要小缩略图网格。
+   桌面/笔记本大图、手机满屏宽；点图全屏看更大。 */
+.gal{grid-template-columns:1fr;gap:30px;max-width:1240px;margin:0 auto}
+.gal figure{aspect-ratio:16/9;border-radius:24px}
+.gal figure.wide{grid-column:span 1}
+.gal figcaption{left:18px;bottom:16px;font-size:12px;padding:7px 16px}
+#lightbox{padding:2vmin}
+@media(max-width:860px){
+  .gal{gap:18px}
+  .gal figure{border-radius:16px}
+  #portfolio{padding-left:4vw;padding-right:4vw}
+  .marquee{margin-left:-4vw;margin-right:-4vw}
+}
+
+/* 借旧项目骨架增量：玻璃胶囊子导航吸顶（QI-YAXUAN-PORTFOLIO 的玻璃导航想法，
+   落到品牌子项切换上；第一屏不动）。长画廊里随时能切野营/寅旺。 */
+.subTabs{position:sticky;top:86px;z-index:60;width:fit-content;max-width:100%;
+  background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
+  border:1px solid rgba(255,255,255,.85);border-radius:99px;padding:6px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 12px 28px rgba(33,26,19,.12)}
+.subTab{border-color:transparent}
+.segHead{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;max-width:1240px;margin:10px auto 24px}
+.segHead h4{font-size:clamp(22px,3vw,34px);font-weight:700;letter-spacing:-.01em}
+.segHead .subMeta{font-size:12px;font-weight:700;letter-spacing:3px;color:var(--mut)}
+@media(max-width:860px){ .subTabs{top:74px} }
+
+/* 内容两块：AI猫咪翻译单卡大排 + 设计作品目录 (2026-12-18 用户定) */
+.wkGrid.single{grid-template-columns:1fr;max-width:1240px}
+.wkGrid.single .wkCard{padding:44px}
+.wkGrid.single h3{font-size:clamp(34px,5vw,56px)}
+.wkGrid.single .wkPitch{font-size:18px;max-width:760px}
+@media(max-width:860px){ .wkGrid.single .wkCard{padding:30px} }
 </style>
 </head>
 <body>
 <div id="loader"><div class="dot"></div><div class="pct"><span id="lpct">0</span>%</div><div class="bar"><i id="lbar"></i></div></div>
+<script>
+/* Fallback: if the animation library fails to load or the loader stalls,
+   never leave the page blank — hide the loader and show the hero title. */
+setTimeout(function(){
+  if(window.__loaderDone) return;
+  var loader=document.getElementById('loader');
+  if(loader && loader.style.display!=='none'){
+    loader.style.display='none';
+    document.body.classList.remove('locked');
+    var line=document.getElementById('heroLine'); if(line) line.style.transform='scaleX(1)';
+    document.querySelectorAll('#heroTitle .l>span').forEach(function(el){ el.style.transform='translateY(0)'; });
+    var pills=document.getElementById('pills'); if(pills) pills.style.opacity='1';
+  }
+},5000);
+</script>
 
 <header id="topbar">
   <div class="eyes" id="eyes"><div class="eye"><i></i></div><div class="eye"><i></i></div></div>
   <div class="pill">7i7i</div>
-  <div class="pill" id="chapPill">INTRODUCTION</div>
+  <div class="pill" id="chapPill">首页</div>
   <button id="menuBtn">MENU</button>
 </header>
 
-<nav id="menu" aria-label="chapters">
+<nav id="menu" aria-label="导航">
   <button id="menuClose">CLOSE</button>
-  <div id="menuLinks"></div>
+  <div id="menuLinks">
+    <a href="#hero" data-m>首页 <small>start</small></a>
+    <a href="#intro" data-m><small>01</small> 简介</a>
+    <a href="#works" data-m><small>02</small> 作品</a>
+    <a href="#portfolio" data-m><small>03</small> 作品集</a>
+    <a href="#about" data-m><small>04</small> 联系</a>
+  </div>
 </nav>
 
 <section id="hero">
@@ -353,17 +423,17 @@ body{font-family:-apple-system,"SF Pro Text","Helvetica Neue",Archivo,sans-serif
   <div id="pills"></div>
   <div id="wipePanel">
     <div class="mock" id="mock1">
-      <div class="bar"><i></i><i></i><i></i><div class="url">demo — easing</div></div>
+      <div class="bar"><i></i><i></i><i></i><div class="url">easing</div></div>
       <div class="body"><div class="b"></div><div class="b"></div><div class="b"></div><div class="b"></div></div>
       <div class="cap">EASING GIVES OBJECTS WEIGHT</div>
     </div>
     <div class="mock" id="mock2">
-      <div class="bar"><i></i><i></i><i></i><div class="url">demo — delay</div></div>
+      <div class="bar"><i></i><i></i><i></i><div class="url">delay</div></div>
       <div class="body"><div class="b"></div><div class="b"></div><div class="b"></div><div class="b"></div></div>
       <div class="cap">DELAY SEPARATES BLOCKS FROM EACH OTHER</div>
     </div>
     <div class="mock" id="mock3">
-      <div class="bar"><i></i><i></i><i></i><div class="url">demo — parallax</div></div>
+      <div class="bar"><i></i><i></i><i></i><div class="url">parallax</div></div>
       <div class="body"><div class="b"></div><div class="b"></div><div class="b"></div><div class="b"></div></div>
       <div class="cap">LAYERS MOVE AT DIFFERENT SPEEDS</div>
     </div>
@@ -371,254 +441,263 @@ body{font-family:-apple-system,"SF Pro Text","Helvetica Neue",Archivo,sans-serif
   </div>
 </section>
 
-<section id="playground">
-  <div class="kick rv">PLAYGROUND — REAL TIME</div>
-  <h2 class="rv">There are two types of interactive interfaces: <em>Real-time</em> / Not real-time</h2>
-  <div id="bowls">
-    <div class="bowlWrap"><canvas class="bowl" width="340" height="340"></canvas><p>MOVE YOUR CURSOR — BALLS REACT LIVE</p></div>
-    <div class="bowlWrap"><canvas class="bowl" width="340" height="340"></canvas><p>NOT SCRUBBED — REAL PHYSICS</p></div>
-  </div>
+<section id="intro">
+  <div class="kick rv">简介 — ABOUT</div>
+  <h2 class="rv">品牌设计师出身，现在用 <em>AI 工具</em>独立做产品。</h2>
+  <p class="introSub rv">不手写代码，靠 AI 工具链把产品从 0 做到上架。设计是老本行，AI 是新工具——下面这些，都是一个人做完的。</p>
 </section>
-
-<section id="chapIntro">
-  <div class="balloon" style="width:220px;height:220px;left:6%;background:var(--c1)"></div>
-  <div class="balloon" style="width:150px;height:150px;left:20%;background:var(--c5)"></div>
-  <div class="balloon" style="width:280px;height:280px;right:8%;background:var(--c2)"></div>
-  <div class="banners" style="position:relative;z-index:2">
-    <span class="b"><span>INTERFACE</span></span>
-    <span class="b"><span>ANIMATION</span></span>
-    <span class="b"><span>TECHNIQUES</span></span>
-  </div>
-  <p class="rv" style="position:relative;z-index:2">Eight principles. Eight chapters. Every technique below is demonstrated live — scroll to scrub, move to play. This is a layout &amp; motion study with demo content.</p>
-</section>
-
-<div id="chapters"></div>
 
 <section id="works">
-  <div class="kick rv">SELECTED WORK</div>
-  <h2 class="rv">Things I <em>shipped</em>, end to end.</h2>
-  <p class="wkSub rv">三个项目：一个产品、一套 IP、一个账号。各自从 0 开始，各自讲一件事。</p>
-  <div class="wkGrid">
-    <article class="wkCard rv" style="--wc:var(--c5)">
-      <div class="wkBar"></div>
+  <div class="kick rv">AI 产品 — AI PRODUCT</div>
+  <h2 class="rv"><span class="zh">一个人，<em>做完</em>的。</span></h2>
+  <p class="wkSub rv">用 AI 工具独立开发、不手写代码。下面是已上架的产品，和整本设计作品集。</p>
+  <div class="wkGrid single">
+    <article class="wkCard rv" style="--wc:#F0B7A6">
       <div class="wkNum">01</div>
-      <h3>AI猫咪翻译<small>AI Cat Translator · iOS</small></h3>
-      <p class="wkPitch">一人公司独立开发的 iOS 出海 App：从需求、设计到上架全流程一人包办，零推广靠自然流量跑通订阅制。</p>
-      <div class="wkRow"><b>ROLE</b>独立产品负责人 —— 需求 / 设计 / 开发对接 / 上架 / 运营一人全包</div>
-      <div class="wkRow"><b>FACTS</b>已上架 App Store，海内外可下载；$3/月、$23/年两档订阅；零推广，靠自然流量获得数百下载，已跑通年费订阅</div>
+      <h3>AI猫咪翻译<small>AI Cat Translator · iOS 出海</small></h3>
+      <p class="wkPitch">一人公司独立开发的 iOS 出海 App：需求、设计、开发对接、上架、运营，全流程一个人包办，靠 AI 工具链把产品从 0 做到上架。</p>
+      <div class="wkRow"><b>状态</b>已上架 App Store，海内外均可下载</div>
+      <div class="wkRow"><b>模式</b>$3/月、$23/年两档订阅；零推广，靠自然流量</div>
       <div class="wkTag"><span>0 → 1 · 已上架</span></div>
     </article>
-    <article class="wkCard rv" style="--wc:var(--c1)">
-      <div class="wkBar"></div>
-      <div class="wkNum">02</div>
-      <h3>云蜜 IP 全案<small>Yunmi IP Project · WIP</small></h3>
-      <p class="wkPitch">原创 IP「云蜜」的全案提案：24 节气海报系列＋日常故事系列，AI 生图管线全流程自建。</p>
-      <div class="wkRow"><b>ROLE</b>IP 主创 / 视觉与流程负责人 —— 角色设定、画风锚点、提示词工程、生图管线</div>
-      <div class="wkRow"><b>FACTS</b>24 节气系列进行中（大雪已定稿；秋分 v2 为全系列画风锚点）；日常系列 6 场故事线「把梦做成作品」，3D 黏土 / 搪胶渲染风</div>
-      <div class="wkTag"><span>进行中</span></div>
-    </article>
-    <article class="wkCard rv" style="--wc:var(--c3)">
-      <div class="wkBar"></div>
-      <div class="wkNum">03</div>
-      <h3>小红书毛绒玩偶<small>AI + 文创毛绒 · 内容运营</small></h3>
-      <p class="wkPitch">AI 设计＋文化输出的毛绒文创小红书账号：从零做到近千粉，预售验证过真实需求。</p>
-      <div class="wkRow"><b>ROLE</b>主理人 —— AI 辅助设计、内容运营、预售转化</div>
-      <div class="wkRow"><b>FACTS</b>从零做到近 1000 粉丝、粉丝粘性高；马年玩偶预售卖出十几个（需求验证成立）；目前阶段性停更，精力转向 AI 产品出海</div>
-      <div class="wkTag"><span>阶段性成果</span></div>
-    </article>
   </div>
 </section>
 
-<section id="resources">
-  <div id="vertTag">YOU ARE ALWAYS A STUDENT, NEVER A MASTER</div>
-  <div class="row"><span data-rs="1">USEFUL <span class="arr">→</span>&nbsp;</span></div>
-  <div class="row"><span data-rs="-1">COURSES &amp; <span class="arr">→</span>&nbsp;</span></div>
-  <div class="row"><span data-rs="0.6">SOURCES <span class="arr">→</span>&nbsp;</span></div>
-  <div id="resLists">
-    <div><h4>COURSES</h4><div id="courseList"></div></div>
-    <div><h4>SOURCES</h4><div id="sourceList"></div></div>
+<section id="portfolio">
+  <div class="kick rv">设计作品 — PORTFOLIO</div>
+  <h2 class="rv">设计老本行，<em>整本</em>搬上来。</h2>
+  <p class="pfSub rv">按《齐雅轩作品集》完整版的目录排，点开每个目录展开看全套作品，顺序严格按作品集页码。图片为原图高清提取，点任意一张全屏看大图。</p>
+  <div class="marquee" aria-hidden="true"><div class="track">
+    <span><b>01</b> Logo &amp; 字体</span><span><b>02</b> 品牌设计</span><span><b>野营轩地</b> CAMPINGP VILION</span><span><b>寅旺</b> 中华炒货</span><span><b>03</b> 药融云 IP</span><span><b>云蜜</b> YUNMI</span><span><b>04</b> 海报设计</span><span>真实作品 · REAL WORK</span>
+    <span><b>01</b> Logo &amp; 字体</span><span><b>02</b> 品牌设计</span><span><b>野营轩地</b> CAMPINGP VILION</span><span><b>寅旺</b> 中华炒货</span><span><b>03</b> 药融云 IP</span><span><b>云蜜</b> YUNMI</span><span><b>04</b> 海报设计</span><span>真实作品 · REAL WORK</span>
+  </div></div>
+
+  <div class="cat open" id="cat-logo">
+    <button class="catHead" aria-expanded="true" aria-controls="panel-logo">
+      <span class="chNum">01</span><span class="catTitle">Logo &amp; 字体设计</span>
+      <span class="chMeta">作品集 P5–P8 · 4 张</span><span class="catIcon">+</span>
+    </button>
+    <div class="catPanel" id="panel-logo"><div class="catInner">
+      <p class="chDesc">标志与字体放在一起看——品牌设计师的基本功，先看字，再看后面的整套品牌。</p>
+      <div class="gal">
+        <figure style="--gc:#e3def0" data-src="assets/portfolio/01-logo-font/p005.jpg" data-alt="作品集 P5"><span class="slotTag">P5</span><figcaption>P5</figcaption></figure>
+        <figure style="--gc:#e3def0" data-src="assets/portfolio/01-logo-font/p006.jpg" data-alt="作品集 P6"><span class="slotTag">P6</span><figcaption>P6</figcaption></figure>
+        <figure style="--gc:#e3def0" data-src="assets/portfolio/01-logo-font/p007.jpg" data-alt="作品集 P7"><span class="slotTag">P7</span><figcaption>P7</figcaption></figure>
+        <figure style="--gc:#e3def0" data-src="assets/portfolio/01-logo-font/p008.jpg" data-alt="作品集 P8"><span class="slotTag">P8</span><figcaption>P8</figcaption></figure>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="cat" id="cat-brand">
+    <button class="catHead" aria-expanded="false" aria-controls="panel-brand">
+      <span class="chNum">02</span><span class="catTitle">品牌设计</span>
+      <span class="chMeta">作品集 P10–P88 · 79 张</span><span class="catIcon">+</span>
+    </button>
+    <div class="catPanel" id="panel-brand"><div class="catInner">
+      <p class="chDesc">两套完整的品牌，分开看：点「野营轩地」看露营品牌与轩宝 IP 全套，点「寅旺」看中华炒货品牌全套。</p>
+      <div class="subTabs" role="tablist" aria-label="品牌选择">
+        <button class="subTab active" data-sub="yeying" role="tab" aria-selected="true">野营轩地</button>
+        <button class="subTab" data-sub="yinwang" role="tab" aria-selected="false">寅旺</button>
+      </div>
+      <div class="subPanel" id="sub-yeying">
+      <div class="segHead"><h4>野营轩地 · 品牌</h4><span class="subMeta">CAMPINGP VILION · P10–P38</span></div>
+      <div class="gal">
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p010.jpg" data-alt="作品集 P10"><span class="slotTag">P10</span><figcaption>P10</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p011.jpg" data-alt="作品集 P11"><span class="slotTag">P11</span><figcaption>P11</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p012.jpg" data-alt="作品集 P12"><span class="slotTag">P12</span><figcaption>P12</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p013.jpg" data-alt="作品集 P13"><span class="slotTag">P13</span><figcaption>P13</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p014.jpg" data-alt="作品集 P14"><span class="slotTag">P14</span><figcaption>P14</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p015.jpg" data-alt="作品集 P15"><span class="slotTag">P15</span><figcaption>P15</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p016.jpg" data-alt="作品集 P16"><span class="slotTag">P16</span><figcaption>P16</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p017.jpg" data-alt="作品集 P17"><span class="slotTag">P17</span><figcaption>P17</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p018.jpg" data-alt="作品集 P18"><span class="slotTag">P18</span><figcaption>P18</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p019.jpg" data-alt="作品集 P19"><span class="slotTag">P19</span><figcaption>P19</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p020.jpg" data-alt="作品集 P20"><span class="slotTag">P20</span><figcaption>P20</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p021.jpg" data-alt="作品集 P21"><span class="slotTag">P21</span><figcaption>P21</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p022.jpg" data-alt="作品集 P22"><span class="slotTag">P22</span><figcaption>P22</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p023.jpg" data-alt="作品集 P23"><span class="slotTag">P23</span><figcaption>P23</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p024.jpg" data-alt="作品集 P24"><span class="slotTag">P24</span><figcaption>P24</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p025.jpg" data-alt="作品集 P25"><span class="slotTag">P25</span><figcaption>P25</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p026.jpg" data-alt="作品集 P26"><span class="slotTag">P26</span><figcaption>P26</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p027.jpg" data-alt="作品集 P27"><span class="slotTag">P27</span><figcaption>P27</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p028.jpg" data-alt="作品集 P28"><span class="slotTag">P28</span><figcaption>P28</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p029.jpg" data-alt="作品集 P29"><span class="slotTag">P29</span><figcaption>P29</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p030.jpg" data-alt="作品集 P30"><span class="slotTag">P30</span><figcaption>P30</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p031.jpg" data-alt="作品集 P31"><span class="slotTag">P31</span><figcaption>P31</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p032.jpg" data-alt="作品集 P32"><span class="slotTag">P32</span><figcaption>P32</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p033.jpg" data-alt="作品集 P33"><span class="slotTag">P33</span><figcaption>P33</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p034.jpg" data-alt="作品集 P34"><span class="slotTag">P34</span><figcaption>P34</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p035.jpg" data-alt="作品集 P35"><span class="slotTag">P35</span><figcaption>P35</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p036.jpg" data-alt="作品集 P36"><span class="slotTag">P36</span><figcaption>P36</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p037.jpg" data-alt="作品集 P37"><span class="slotTag">P37</span><figcaption>P37</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p038.jpg" data-alt="作品集 P38"><span class="slotTag">P38</span><figcaption>P38</figcaption></figure>
+      </div>
+      <div class="segHead"><h4>轩宝 · IP</h4><span class="subMeta">CAMP-XUAN · P39–P59</span></div>
+      <div class="gal">
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p039.jpg" data-alt="作品集 P39"><span class="slotTag">P39</span><figcaption>P39</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p040.jpg" data-alt="作品集 P40"><span class="slotTag">P40</span><figcaption>P40</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p041.jpg" data-alt="作品集 P41"><span class="slotTag">P41</span><figcaption>P41</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p042.jpg" data-alt="作品集 P42"><span class="slotTag">P42</span><figcaption>P42</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p043.jpg" data-alt="作品集 P43"><span class="slotTag">P43</span><figcaption>P43</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p044.jpg" data-alt="作品集 P44"><span class="slotTag">P44</span><figcaption>P44</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p045.jpg" data-alt="作品集 P45"><span class="slotTag">P45</span><figcaption>P45</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p046.jpg" data-alt="作品集 P46"><span class="slotTag">P46</span><figcaption>P46</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p047.jpg" data-alt="作品集 P47"><span class="slotTag">P47</span><figcaption>P47</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p048.jpg" data-alt="作品集 P48"><span class="slotTag">P48</span><figcaption>P48</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p049.jpg" data-alt="作品集 P49"><span class="slotTag">P49</span><figcaption>P49</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p050.jpg" data-alt="作品集 P50"><span class="slotTag">P50</span><figcaption>P50</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p051.jpg" data-alt="作品集 P51"><span class="slotTag">P51</span><figcaption>P51</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p052.jpg" data-alt="作品集 P52"><span class="slotTag">P52</span><figcaption>P52</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p053.jpg" data-alt="作品集 P53"><span class="slotTag">P53</span><figcaption>P53</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p054.jpg" data-alt="作品集 P54"><span class="slotTag">P54</span><figcaption>P54</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p055.jpg" data-alt="作品集 P55"><span class="slotTag">P55</span><figcaption>P55</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p056.jpg" data-alt="作品集 P56"><span class="slotTag">P56</span><figcaption>P56</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p057.jpg" data-alt="作品集 P57"><span class="slotTag">P57</span><figcaption>P57</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p058.jpg" data-alt="作品集 P58"><span class="slotTag">P58</span><figcaption>P58</figcaption></figure>
+        <figure style="--gc:#dde8dc" data-src="assets/portfolio/02-brand-yeying/p059.jpg" data-alt="作品集 P59"><span class="slotTag">P59</span><figcaption>P59</figcaption></figure>
+      </div>
+      </div>
+      <div class="subPanel" id="sub-yinwang" hidden>
+      <div class="gal">
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p060.jpg" data-alt="作品集 P60"><span class="slotTag">P60</span><figcaption>P60</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p061.jpg" data-alt="作品集 P61"><span class="slotTag">P61</span><figcaption>P61</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p062.jpg" data-alt="作品集 P62"><span class="slotTag">P62</span><figcaption>P62</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p063.jpg" data-alt="作品集 P63"><span class="slotTag">P63</span><figcaption>P63</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p064.jpg" data-alt="作品集 P64"><span class="slotTag">P64</span><figcaption>P64</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p065.jpg" data-alt="作品集 P65"><span class="slotTag">P65</span><figcaption>P65</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p066.jpg" data-alt="作品集 P66"><span class="slotTag">P66</span><figcaption>P66</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p067.jpg" data-alt="作品集 P67"><span class="slotTag">P67</span><figcaption>P67</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p068.jpg" data-alt="作品集 P68"><span class="slotTag">P68</span><figcaption>P68</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p069.jpg" data-alt="作品集 P69"><span class="slotTag">P69</span><figcaption>P69</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p070.jpg" data-alt="作品集 P70"><span class="slotTag">P70</span><figcaption>P70</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p071.jpg" data-alt="作品集 P71"><span class="slotTag">P71</span><figcaption>P71</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p072.jpg" data-alt="作品集 P72"><span class="slotTag">P72</span><figcaption>P72</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p073.jpg" data-alt="作品集 P73"><span class="slotTag">P73</span><figcaption>P73</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p074.jpg" data-alt="作品集 P74"><span class="slotTag">P74</span><figcaption>P74</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p075.jpg" data-alt="作品集 P75"><span class="slotTag">P75</span><figcaption>P75</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p076.jpg" data-alt="作品集 P76"><span class="slotTag">P76</span><figcaption>P76</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p077.jpg" data-alt="作品集 P77"><span class="slotTag">P77</span><figcaption>P77</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p078.jpg" data-alt="作品集 P78"><span class="slotTag">P78</span><figcaption>P78</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p079.jpg" data-alt="作品集 P79"><span class="slotTag">P79</span><figcaption>P79</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p080.jpg" data-alt="作品集 P80"><span class="slotTag">P80</span><figcaption>P80</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p081.jpg" data-alt="作品集 P81"><span class="slotTag">P81</span><figcaption>P81</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p082.jpg" data-alt="作品集 P82"><span class="slotTag">P82</span><figcaption>P82</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p083.jpg" data-alt="作品集 P83"><span class="slotTag">P83</span><figcaption>P83</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p084.jpg" data-alt="作品集 P84"><span class="slotTag">P84</span><figcaption>P84</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p085.jpg" data-alt="作品集 P85"><span class="slotTag">P85</span><figcaption>P85</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p086.jpg" data-alt="作品集 P86"><span class="slotTag">P86</span><figcaption>P86</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p087.jpg" data-alt="作品集 P87"><span class="slotTag">P87</span><figcaption>P87</figcaption></figure>
+        <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p088.jpg" data-alt="作品集 P88"><span class="slotTag">P88</span><figcaption>P88</figcaption></figure>
+      </div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="cat" id="cat-yunmi">
+    <button class="catHead" aria-expanded="false" aria-controls="panel-yunmi">
+      <span class="chNum">03</span><span class="catTitle">药融云 IP · 云蜜</span>
+      <span class="chMeta">作品集 P90–P127 · 38 张</span><span class="catIcon">+</span>
+    </button>
+    <div class="catPanel" id="panel-yunmi"><div class="catInner">
+      <p class="chDesc">云蜜 Yunmi——为生物医药大数据公司药融云设计的吉祥物：蜜蜂原型、云朵头套、面部苯环六边形、顶部分子触角。采集、筛选、提炼、融通。</p>
+      <div class="gal">
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p090.jpg" data-alt="作品集 P90"><span class="slotTag">P90</span><figcaption>P90</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p091.jpg" data-alt="作品集 P91"><span class="slotTag">P91</span><figcaption>P91</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p092.jpg" data-alt="作品集 P92"><span class="slotTag">P92</span><figcaption>P92</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p093.jpg" data-alt="作品集 P93"><span class="slotTag">P93</span><figcaption>P93</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p094.jpg" data-alt="作品集 P94"><span class="slotTag">P94</span><figcaption>P94</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p095.jpg" data-alt="作品集 P95"><span class="slotTag">P95</span><figcaption>P95</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p096.jpg" data-alt="作品集 P96"><span class="slotTag">P96</span><figcaption>P96</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p097.jpg" data-alt="作品集 P97"><span class="slotTag">P97</span><figcaption>P97</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p098.jpg" data-alt="作品集 P98"><span class="slotTag">P98</span><figcaption>P98</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p099.jpg" data-alt="作品集 P99"><span class="slotTag">P99</span><figcaption>P99</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p100.jpg" data-alt="作品集 P100"><span class="slotTag">P100</span><figcaption>P100</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p101.jpg" data-alt="作品集 P101"><span class="slotTag">P101</span><figcaption>P101</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p102.jpg" data-alt="作品集 P102"><span class="slotTag">P102</span><figcaption>P102</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p103.jpg" data-alt="作品集 P103"><span class="slotTag">P103</span><figcaption>P103</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p104.jpg" data-alt="作品集 P104"><span class="slotTag">P104</span><figcaption>P104</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p105.jpg" data-alt="作品集 P105"><span class="slotTag">P105</span><figcaption>P105</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p106.jpg" data-alt="作品集 P106"><span class="slotTag">P106</span><figcaption>P106</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p107.jpg" data-alt="作品集 P107"><span class="slotTag">P107</span><figcaption>P107</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p108.jpg" data-alt="作品集 P108"><span class="slotTag">P108</span><figcaption>P108</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p109.jpg" data-alt="作品集 P109"><span class="slotTag">P109</span><figcaption>P109</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p110.jpg" data-alt="作品集 P110"><span class="slotTag">P110</span><figcaption>P110</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p111.jpg" data-alt="作品集 P111"><span class="slotTag">P111</span><figcaption>P111</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p112.jpg" data-alt="作品集 P112"><span class="slotTag">P112</span><figcaption>P112</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p113.jpg" data-alt="作品集 P113"><span class="slotTag">P113</span><figcaption>P113</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p114.jpg" data-alt="作品集 P114"><span class="slotTag">P114</span><figcaption>P114</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p115.jpg" data-alt="作品集 P115"><span class="slotTag">P115</span><figcaption>P115</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p116.jpg" data-alt="作品集 P116"><span class="slotTag">P116</span><figcaption>P116</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p117.jpg" data-alt="作品集 P117"><span class="slotTag">P117</span><figcaption>P117</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p118.jpg" data-alt="作品集 P118"><span class="slotTag">P118</span><figcaption>P118</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p119.jpg" data-alt="作品集 P119"><span class="slotTag">P119</span><figcaption>P119</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p120.jpg" data-alt="作品集 P120"><span class="slotTag">P120</span><figcaption>P120</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p121.jpg" data-alt="作品集 P121"><span class="slotTag">P121</span><figcaption>P121</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p122.jpg" data-alt="作品集 P122"><span class="slotTag">P122</span><figcaption>P122</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p123.jpg" data-alt="作品集 P123"><span class="slotTag">P123</span><figcaption>P123</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p124.jpg" data-alt="作品集 P124"><span class="slotTag">P124</span><figcaption>P124</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p125.jpg" data-alt="作品集 P125"><span class="slotTag">P125</span><figcaption>P125</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p126.jpg" data-alt="作品集 P126"><span class="slotTag">P126</span><figcaption>P126</figcaption></figure>
+        <figure style="--gc:#dbe9f7" data-src="assets/portfolio/03-yaorongyun-yunmi/p127.jpg" data-alt="作品集 P127"><span class="slotTag">P127</span><figcaption>P127</figcaption></figure>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="cat" id="cat-poster">
+    <button class="catHead" aria-expanded="false" aria-controls="panel-poster">
+      <span class="chNum">04</span><span class="catTitle">海报设计</span>
+      <span class="chMeta">作品集 P129–P130 · 2 张</span><span class="catIcon">+</span>
+    </button>
+    <div class="catPanel" id="panel-poster"><div class="catInner">
+      <p class="chDesc">海报是排版和画面的硬功夫，收尾放两张。</p>
+      <div class="gal">
+        <figure style="--gc:#f0e8d2" data-src="assets/portfolio/04-poster/p129.jpg" data-alt="作品集 P129"><span class="slotTag">P129</span><figcaption>P129</figcaption></figure>
+        <figure style="--gc:#f0e8d2" data-src="assets/portfolio/04-poster/p130.jpg" data-alt="作品集 P130"><span class="slotTag">P130</span><figcaption>P130</figcaption></figure>
+      </div>
+    </div></div>
   </div>
 </section>
 
-<div style="background:var(--black);position:relative;z-index:6">
-<svg id="wave" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,90 C240,10 480,10 720,50 C960,90 1200,90 1440,10 L1440,90 L0,90 Z" fill="#211A13"/></svg>
-</div>
-<footer>
-  <div class="giant rv">THE END</div>
+<div id="lightbox" role="dialog" aria-label="大图预览"><img alt=""><div class="lbCap"></div></div>
+
+<footer id="about">
+  <div class="aboutKick rv">联系 — CONTACT</div>
+  <div class="giant rv">7i7i</div>
+  <p class="aboutLine rv">7i7i — AI 开发者。用 AI 工具独立开发产品，聊产品、IP 或品牌，都欢迎来信。</p>
   <div class="meta">
-    <span>Layout &amp; motion study inspired by motion.zajno.com — demo content only.</span>
     <span><a href="mailto:qyx18397930619@gmail.com">qyx18397930619@gmail.com</a></span>
-    <span><a href="#hero" id="toTop">Back to top ↑</a></span>
+    <span><a href="#hero" id="toTop">回到顶部 ↑</a></span>
   </div>
 </footer>
 <script>
-gsap.registerPlugin(ScrollTrigger, Draggable);
+function __start(){
+const HAS_GSAP = !!window.gsap;
+if(HAS_GSAP && window.ScrollTrigger && window.Draggable) gsap.registerPlugin(ScrollTrigger, Draggable);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const NO_ANIM = RM || !window.gsap;
+const NO_ANIM = RM || !HAS_GSAP || !window.ScrollTrigger;
 
-/* ================= CHAPTER DATA (demo content) ================= */
-const CHAPTERS = [
- { n:'01', name:'EASING', color:'var(--c1)', demo:'easing',
-   desc:'Objects never move linearly in the real world. Easing gives motion weight, intention and character — the difference between robotic and alive.' },
- { n:'02', name:'OFFSET & DELAY', color:'var(--c2)', demo:'delay',
-   desc:'Stagger separates elements in time. A small delay between siblings creates rhythm, hierarchy, and guides the eye through the scene.' },
- { n:'03', name:'FADE-IN / FADE-OUT', color:'var(--c3)', demo:'fade',
-   desc:'The simplest transition of all. Opacity choreographs appearance and disappearance — quiet, honest, never shouting.' },
- { n:'04', name:'TRANSFORM & MORPH', color:'var(--c4)', demo:'morph',
-   desc:'Shapes change meaning when they transform. A good morph keeps continuity: the eye never loses the object it was following.' },
- { n:'05', name:'MASKING', color:'var(--c5)', demo:'mask',
-   desc:'Reveal with intent. A mask decides what the eye sees and exactly when — everything else stays hidden until its moment.' },
- { n:'06', name:'DIMENSION', color:'var(--c6)', demo:'dimension',
-   desc:'Depth on a flat screen. Scale, perspective and layering build space where there is none — tilt it and feel it.' },
- { n:'07', name:'PARALLAX', color:'var(--c7)', demo:'parallax',
-   desc:'Layers moving at different speeds. The cheapest, oldest trick for faking depth — and it still works every time.' },
- { n:'08', name:'ZOOM', color:'var(--c8)', demo:'zoom',
-   desc:'Zoom directs attention. Scale up to focus on a detail, scale down to reveal the full context around it.' },
-];
 const byId = id => document.getElementById(id);
-
-/* ================= BUILD CHAPTERS ================= */
-function demoHTML(demo){
-  switch(demo){
-    case 'easing': return '<div style="text-align:center">'
-      + '<svg id="ezSvg" width="min(520px,80vw)" height="220" viewBox="0 0 520 220">'
-      + '<path id="ezPath" d="M20,190 C180,190 340,30 500,30" fill="none" stroke="#111" stroke-width="3"/>'
-      + '<circle id="ezBall" r="14" fill="#111"/></svg>'
-      + '<div style="margin-top:18px;display:flex;gap:10px;justify-content:center">'
-      + '<button class="pill ezBtn" data-ez="0" style="color:#111;border-color:#111">LINEAR</button>'
-      + '<button class="pill ezBtn" data-ez="1" style="color:#111;border-color:#111">EASE-OUT</button>'
-      + '<button class="pill ezBtn" data-ez="2" style="color:#111;border-color:#111">BOUNCE</button></div>'
-      + '<p style="font-size:12px;letter-spacing:2px;opacity:.6;margin-top:14px">A BALL RUNS ALONG THE CURVE — SWITCH CURVES</p></div>';
-    case 'delay': return '<div class="stgDots" style="display:flex;gap:22px">'
-      + '<div class="sdot"></div>'.repeat(7) + '</div>'
-      + '<p style="position:absolute;bottom:26px;font-size:12px;letter-spacing:2px;opacity:.6">SEVEN DOTS — 90MS APART</p>';
-    case 'fade': return '<div style="position:relative;width:min(420px,70vw);height:240px">'
-      + '<div class="fdA" style="position:absolute;inset:0;background:#111;border-radius:20px"></div>'
-      + '<div class="fdB" style="position:absolute;inset:0;border:3px solid #111;border-radius:20px;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:3px">FADE</div></div>'
-      + '<p style="position:absolute;bottom:26px;font-size:12px;letter-spacing:2px;opacity:.6">SCROLL — CROSSFADE, SCRUBBED</p>';
-    case 'morph': return '<div id="morphBox" style="width:190px;height:190px;background:#111"></div>'
-      + '<p style="position:absolute;bottom:26px;font-size:12px;letter-spacing:2px;opacity:.6">SCROLL — CIRCLE ⇄ SQUARE, SCRUBBED</p>';
-    case 'mask': return '<div style="overflow:hidden;max-width:90%"><div id="maskTxt" style="font-size:clamp(40px,7vw,96px);font-weight:900;letter-spacing:-2px;white-space:nowrap">REVEALED</div></div>'
-      + '<p style="position:absolute;bottom:26px;font-size:12px;letter-spacing:2px;opacity:.6">SCROLL — MASK WIPE, SCRUBBED</p>';
-    case 'dimension': return '<div id="tiltCard" style="width:min(380px,70vw);height:240px;background:#111;border-radius:22px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:4px;font-size:22px;transform-style:preserve-3d">TILT ME</div>'
-      + '<p style="position:absolute;bottom:26px;font-size:12px;letter-spacing:2px;opacity:.6">MOVE CURSOR OVER THE CARD</p>';
-    case 'parallax': return '<div class="plxWrap" style="position:relative;width:min(420px,74vw);height:300px">'
-      + '<div class="plx" data-p="0.3" style="position:absolute;inset:0;border:3px solid #111;border-radius:50%"></div>'
-      + '<div class="plx" data-p="0.6" style="position:absolute;inset:40px;border:3px solid #111;border-radius:50%"></div>'
-      + '<div class="plx" data-p="1" style="position:absolute;inset:80px;background:#111;border-radius:50%"></div></div>'
-      + '<p style="position:absolute;bottom:26px;font-size:12px;letter-spacing:2px;opacity:.6">SCROLL — THREE SPEEDS</p>';
-    case 'zoom': return '<div id="zoomBox" style="width:150px;height:150px;background:#111;border-radius:18px"></div>'
-      + '<p style="position:absolute;bottom:26px;font-size:12px;letter-spacing:2px;opacity:.6">SCROLL — SCALE, SCRUBBED</p>';
-  }
-  return '';
-}
-function filmHTML(demo){
-  if(demo==='easing') return '<div class="film"><div class="flabel rv">FILM — LINEAR VS EASED</div>'
-    + '<div style="position:relative;height:120px">'
-    + '<div class="carLin" style="position:absolute;top:8px;left:0;width:64px;height:34px;background:#111;border-radius:10px"></div>'
-    + '<div class="carEse" style="position:absolute;top:66px;left:0;width:64px;height:34px;background:#fff;border:2px solid #111;border-radius:10px"></div>'
-    + '<div style="position:absolute;top:52px;left:0;right:0;height:2px;background:rgba(0,0,0,.2)"></div></div>'
-    + '<p style="font-size:12px;letter-spacing:2px;opacity:.6;margin-top:10px">TOP: LINEAR — BOTTOM: EASED. SAME DISTANCE, DIFFERENT FEEL.</p></div>';
-  if(demo==='delay') return '<div class="film"><div class="flabel rv">FILM — GROWTH, STAGGERED</div>'
-    + '<div style="display:flex;gap:26px;align-items:flex-end;height:150px;justify-content:center">'
-    + '<div class="grow" style="width:34px;background:#111;border-radius:8px"></div>'.repeat(5) + '</div>'
-    + '<p style="font-size:12px;letter-spacing:2px;opacity:.6;margin-top:16px;text-align:center">FIVE STEMS — EACH DELAYED 120MS</p></div>';
-  return '';
-}
-/* minimal per-chapter visual for the horizontal example cards (demo only) */
-function cardVisual(demo,k){
-  const ink='#111';
-  switch(demo){
-    case 'easing': {
-      const pts=[[24,50],[52,40],[80,22],[102,10]][k-1];
-      return '<svg width="130" height="66" viewBox="0 0 130 66">'
-        +'<path d="M6,60 C42,60 88,6 124,6" fill="none" stroke="'+ink+'" stroke-width="2.5"/>'
-        +'<circle cx="'+pts[0]+'" cy="'+pts[1]+'" r="7" fill="'+ink+'"/></svg>';
-    }
-    case 'delay': return '<div style="display:flex;gap:10px;align-items:center">'
-      + [0,1,2,3,4].map(i=>'<div style="width:'+(12+((i+k)%3)*6)+'px;height:'+(12+((i+k)%3)*6)+'px;border-radius:50%;background:'+ink+';opacity:'+(0.25+((i+k)%4)*0.22)+'"></div>').join('')
-      + '</div>';
-    case 'fade': return '<div style="position:relative;width:110px;height:70px">'
-      + '<div style="position:absolute;inset:0;background:'+ink+';border-radius:12px"></div>'
-      + '<div style="position:absolute;inset:0;border:2.5px solid '+ink+';border-radius:12px;opacity:'+(0.2+k*0.18)+';transform:translate('+(k*4)+'px,'+(k*3)+'px)"></div></div>';
-    case 'morph': return '<div style="width:64px;height:64px;background:'+ink+';border-radius:'+((k-1)*17)+'%;transform:rotate('+((k-1)*15)+'deg)"></div>';
-    case 'mask': return '<div style="width:120px;height:44px;border:2.5px solid '+ink+';border-radius:8px;overflow:hidden;position:relative">'
-      + '<div style="position:absolute;inset:0;background:'+ink+';width:'+(22*k)+'%"></div></div>';
-    case 'dimension': return '<div style="width:76px;height:76px;background:'+ink+';border-radius:14px;transform:perspective(300px) rotateX('+(-6*k)+'deg) rotateY('+(8*k)+'deg)"></div>';
-    case 'parallax': return '<div style="position:relative;width:96px;height:96px">'
-      + '<div style="position:absolute;inset:0;border:2.5px solid '+ink+';border-radius:50%;transform:translate('+(-2*k)+'px,'+(2*k)+'px)"></div>'
-      + '<div style="position:absolute;inset:22px;border:2.5px solid '+ink+';border-radius:50%"></div>'
-      + '<div style="position:absolute;inset:38px;background:'+ink+';border-radius:50%"></div></div>';
-    case 'zoom': return '<div style="position:relative;width:96px;height:96px;display:flex;align-items:center;justify-content:center">'
-      + '<div style="position:absolute;inset:0;border:2.5px solid '+ink+';border-radius:12px;opacity:.3"></div>'
-      + '<div style="width:'+(28+k*14)+'px;height:'+(28+k*14)+'px;background:'+ink+';border-radius:10px"></div></div>';
-  }
-  return '';
-}
-function buildChapters(){
-  const host = byId('chapters');
-  host.innerHTML = CHAPTERS.map((c,i)=>{
-    const cards = [1,2,3,4].map(k=>
-      '<div class="hcard"><div class="tile"><div style="text-align:center">'
-      + cardVisual(c.demo,k)
-      + '<div style="font-size:11px;letter-spacing:3px;opacity:.55;margin-top:16px">EXAMPLE '+c.n+'-'+k+'</div>'
-      + '</div></div><div class="cap">IMPLEMENTATION EXAMPLE — '+c.name+'</div></div>').join('');
-    return '<section class="chapter" id="ch-'+c.n+'" data-name="'+c.n+' '+c.name+'" style="background:'+c.color+'">'
-    + '<div class="inner">'
-    + '<div class="ch-head"><div><div class="ch-num rv">'+c.n+'</div>'
-    + '<div class="ch-name"><span class="ml"><span>'+c.name+'</span></span></div></div>'
-    + '<p class="ch-desc rv">'+c.desc+'</p></div>'
-    + '<div class="demoBox rv">'+demoHTML(c.demo)+'</div>'
-    + (c.n==='01'
-      ? '<div id="cmp"><div class="badge" id="cmpBadge">BAD ANIMATION — OBJECTS MOVE TOO LINEARLY</div>'
-        + '<div id="cmpStage">'
-        + '<div class="cmpScene" id="csA"><div class="blk" style="background:#8a8a8a"></div><div class="blk" style="background:#8a8a8a"></div><div class="blk" style="background:#8a8a8a"></div></div>'
-        + '<div class="cmpScene" id="csB"><div class="blk" style="background:#111;border-radius:50%"></div><div class="blk" style="background:#111;border-radius:50%"></div><div class="blk" style="background:#111;border-radius:50%"></div></div>'
-        + '<div class="cmpScene" id="csC"><div class="blk" style="background:#111;border-radius:50%;margin-top:-40px"></div><div class="blk" style="background:#111;border-radius:50%"></div><div class="blk" style="background:#111;border-radius:50%;margin-top:40px"></div></div>'
-        + '</div><div id="cmpProg"><i></i></div>'
-        + '<div id="cmpLabels"><span>MISSING EASING &amp; DELAY</span><span>CORRECT EASING</span><span>CORRECT DELAY &amp; ANIMATION</span></div></div>'
-        + '<div style="height:70px"></div>'
-      : '')
-    + '<div class="examplesTitle rv">IMPLEMENTATION</div><div class="examplesTitle rv">EXAMPLES</div>'
-    + '<div class="examplesSub rv">SCROLL — THE ROW MOVES WITH YOU</div>'
-    + '</div>'
-    + '<div class="hwrap"><div class="htrack">'+cards+'</div></div>'
-    + filmHTML(c.demo)
-    + '</section>'
-    + (i<CHAPTERS.length-1 ? '<div class="starDiv" style="background:'+c.color+'"><svg viewBox="0 0 54 54"><path d="M27 0 L32 22 L54 27 L32 32 L27 54 L22 32 L0 27 L22 22 Z" fill="#211A13"/></svg></div>' : '');
-  }).join('');
-  /* menu links */
-  byId('menuLinks').innerHTML = '<a href="#hero" data-m>Introduction <small>start</small></a>' +
-    CHAPTERS.map(c=>'<a href="#ch-'+c.n+'" data-m><small>'+c.n+'</small> '+c.name+'</a>').join('') +
-    '<a href="#works" data-m>Selected Work <small>work</small></a>' +
-    '<a href="#resources" data-m>Resources <small>end</small></a>';
-}
-buildChapters();
-
-/* dots style injected */
-const st=document.createElement('style');
-st.textContent='.sdot{width:44px;height:44px;border-radius:50%;background:#111;opacity:.2}';
-document.head.appendChild(st);
 
 /* ================= LOADER ================= */
 (function(){
   const loader=byId('loader'), pct=byId('lpct'), bar=byId('lbar');
   document.body.classList.add('locked');
-  if(NO_ANIM){ loader.style.display='none'; document.body.classList.remove('locked'); initAll(); return; }
+  if(NO_ANIM){ window.__loaderDone=true; loader.style.display='none'; document.body.classList.remove('locked'); initAll(); return; }
   const o={v:0};
   gsap.to(o,{v:100,duration:1.4,ease:'power2.inOut',
     onUpdate(){ pct.textContent=Math.round(o.v); bar.style.transform='scaleX('+(o.v/100)+')'; },
     onComplete(){
+      window.__loaderDone=true;
       /* iris reveal: clip circle expand */
       gsap.set(loader,{clipPath:'circle(0% at 50% 45%)'});
       loader.style.background='transparent'; loader.innerHTML='';
       gsap.to(loader,{clipPath:'circle(140% at 50% 45%)',duration:1.1,ease:'power3.inOut',
         onStart(){ document.body.classList.remove('locked'); initAll(); },
-        onComplete(){ loader.style.display='none'; }});
+        onComplete(){ window.__loaderDone=true; loader.style.display='none'; }});
     }});
 })();
 
-/* ================= TOPBAR: eyes, menu, chapter pill ================= */
+/* ================= TOPBAR: eyes, menu, section pill ================= */
 (function(){
   const eyes=document.querySelectorAll('#eyes .eye');
   const pupils=document.querySelectorAll('#eyes .eye i');
@@ -671,10 +750,14 @@ function scramble(el,txt){
 }
 function initHero(){
   buildPills();
-  if(NO_ANIM){ gsap.set(['#heroLine'],{scaleX:1});
-    gsap.set('#heroTitle .l>span',{y:0}); gsap.set('#pills',{opacity:1}); return; }
+  if(NO_ANIM){
+    byId('heroLine').style.transform='scaleX(1)';
+    document.querySelectorAll('#heroTitle .l>span').forEach(el=>{ el.style.transform='translateY(0)'; });
+    byId('pills').style.opacity='1';
+    return;
+  }
   /* ring draggable */
-  Draggable.create('#ring',{type:'x,y',bounds:'#hero',inertia:false,
+  if(window.Draggable) Draggable.create('#ring',{type:'x,y',bounds:'#hero',inertia:false,
     onPress(){ gsap.to('#ring',{scale:1.25,duration:.25}); },
     onRelease(){ gsap.to('#ring',{scale:1,duration:.4,ease:'elastic.out(1,.5)'}); }});
   /* continuous gentle pendulum sway on the hanging pills (inner wrapper,
@@ -714,7 +797,7 @@ function initHero(){
     .to('#heroCap',{opacity:0,duration:.4},2.9);
   /* 4 — white panel wipes in from left */
   tl.to('#wipePanel',{scaleX:1,duration:.7,ease:'none'},3.7);
-  /* 5 — demo mockups sequence */
+  /* 5 — mockup sequence */
   ['#mock1','#mock2','#mock3'].forEach((m,i)=>{
     const t=4.4+i*.75;
     tl.fromTo(m,{opacity:0,y:60},{opacity:1,y:0,duration:.4},t)
@@ -725,183 +808,30 @@ function initHero(){
     .to({},{duration:.5});
 }
 
-/* ================= PLAYGROUND: real-time physics ================= */
-function initBowls(){
-  document.querySelectorAll('canvas.bowl').forEach(cv=>{
-    const ctx=cv.getContext('2d'), W=cv.width, H=cv.height, cx=W/2, cy=H/2, R=W/2-14;
-    const N=24, balls=[];
-    for(let i=0;i<N;i++){
-      const a=Math.random()*Math.PI*2, r=Math.random()*(R-40);
-      balls.push({x:cx+Math.cos(a)*r, y:cy+Math.sin(a)*r, vx:0, vy:0, r:7+Math.random()*7});
-    }
-    const mouse={x:-9999,y:-9999};
-    cv.addEventListener('pointermove',e=>{ const b=cv.getBoundingClientRect();
-      mouse.x=(e.clientX-b.left)*(W/b.width); mouse.y=(e.clientY-b.top)*(H/b.height); });
-    cv.addEventListener('pointerleave',()=>{ mouse.x=-9999; mouse.y=-9999; });
-    (function tick(){
-      ctx.clearRect(0,0,W,H);
-      ctx.beginPath(); ctx.arc(cx,cy,R,0,Math.PI*2);
-      ctx.lineWidth=10; ctx.strokeStyle='#111'; ctx.stroke();
-      for(const b of balls){
-        b.vy+=0.35;
-        const mdx=b.x-mouse.x, mdy=b.y-mouse.y, md=Math.hypot(mdx,mdy);
-        if(md<95&&md>1){ b.vx+=mdx/md*2.4; b.vy+=mdy/md*2.4; }
-        b.vx*=.985; b.vy*=.985; b.x+=b.vx; b.y+=b.vy;
-        const dx=b.x-cx, dy=b.y-cy, d=Math.hypot(dx,dy), max=R-b.r-6;
-        if(d>max){ const nx=dx/d, ny=dy/d; b.x=cx+nx*max; b.y=cy+ny*max;
-          const vn=b.vx*nx+b.vy*ny; b.vx-=1.7*vn*nx; b.vy-=1.7*vn*ny; }
-        ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,Math.PI*2); ctx.fillStyle='#111'; ctx.fill();
-      }
-      requestAnimationFrame(tick);
-    })();
-  });
-}
-
-/* ================= CHAPTER MOTION ================= */
-function initChapterIntro(){
-  if(NO_ANIM){ gsap.set('#chapIntro .banners .b>span',{y:0}); return; }
-  gsap.to('#chapIntro .banners .b>span',{y:0,duration:1,stagger:.14,ease:'power3.out',
-    scrollTrigger:{trigger:'#chapIntro',start:'top 70%',once:true}});
-  document.querySelectorAll('.balloon').forEach((b,i)=>{
-    gsap.fromTo(b,{y:140},{y:-170*(0.6+i*0.3),ease:'none',
-      scrollTrigger:{trigger:'#chapIntro',start:'top bottom',end:'bottom top',scrub:1}});
-  });
-}
-function initChapterMotion(){
-  if(NO_ANIM) return;
-  /* chapter cover: next section slides up over the previous one */
-  gsap.utils.toArray('.chapter, #resources').forEach(sec=>{
-    gsap.from(sec,{y:140,ease:'none',
-      scrollTrigger:{trigger:sec,start:'top bottom',end:'top top',scrub:1}});
-  });
-  gsap.utils.toArray('.ch-name .ml>span').forEach(s=>{
-    gsap.from(s,{yPercent:115,duration:.9,ease:'power3.out',
-      scrollTrigger:{trigger:s,start:'top 88%',once:true}});
-  });
-  gsap.utils.toArray('.ch-num').forEach(n=>{
-    gsap.fromTo(n,{y:70},{y:-34,ease:'none',
-      scrollTrigger:{trigger:n,start:'top 95%',end:'top 25%',scrub:1}});
-  });
-  gsap.utils.toArray('#chapters .rv, #chapIntro .rv, #playground .rv, #works .rv, footer .rv').forEach(el=>{
+/* ================= REVEAL ================= */
+function initReveal(){
+  if(NO_ANIM) return; /* .rv has no hidden state in CSS — readable as-is */
+  gsap.utils.toArray('.rv').forEach(el=>{
     gsap.from(el,{y:46,opacity:0,duration:.9,ease:'power3.out',
       scrollTrigger:{trigger:el,start:'top 90%',once:true}});
   });
-  /* horizontal bands */
-  gsap.utils.toArray('.hwrap').forEach(wrap=>{
-    const track=wrap.querySelector('.htrack');
-    const dist=()=>Math.max(0,track.scrollWidth-innerWidth);
-    gsap.to(track,{x:()=>-dist(),ease:'none',
-      scrollTrigger:{trigger:wrap,start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true}});
-  });
-  initDemos();
-  /* ch1: scrubbed 3-state compare */
-  const cmp=byId('cmp');
-  if(cmp){
-    const scenes=['#csA','#csB','#csC'];
-    const badges=['BAD ANIMATION — OBJECTS MOVE TOO LINEARLY',
-      'OBJECTS HAVE DYNAMICS AND WEIGHT.','DELAY SEPARATES BLOCKS FROM EACH OTHER'];
-    const labels=byId('cmpLabels').children, badge=byId('cmpBadge');
-    gsap.set(scenes,{opacity:0}); gsap.set('#csA',{opacity:1});
-    badge.style.opacity=1; badge.textContent=badges[0]; labels[0].classList.add('on');
-    const tl=gsap.timeline({scrollTrigger:{trigger:'#cmp',start:'top 80%',end:'bottom 30%',scrub:1}});
-    tl.to('#cmpProg i',{scaleX:1,ease:'none',duration:3},0);
-    for(let i=0;i<3;i++){
-      const t=i*1.0;
-      scenes.forEach((s,j)=>{ tl.to(s,{opacity:j===i?1:0,duration:.2},t); });
-      tl.call(()=>{ badge.textContent=badges[i];
-        [...labels].forEach((l,j)=>l.classList.toggle('on',j===i)); },null,t+.05);
-    }
-    tl.to({},{duration:.5});
-  }
-  /* film strips */
-  gsap.utils.toArray('.film').forEach(f=>{
-    const lin=f.querySelector('.carLin'), ese=f.querySelector('.carEse');
-    if(lin){
-      const w=()=>Math.max(0,f.clientWidth-110);
-      gsap.fromTo(lin,{x:0},{x:w,duration:2.4,ease:'none',repeat:-1});
-      gsap.fromTo(ese,{x:0},{x:w,duration:2.4,ease:'power2.inOut',repeat:-1});
-    }
-    f.querySelectorAll('.grow').forEach((g,i)=>{
-      gsap.fromTo(g,{height:20},{height:80+((i*41)%70),duration:1.1,
-        ease:'power2.out',repeat:-1,yoyo:true,delay:i*.12});
-    });
-  });
-}
-function initDemos(){
-  const ball=byId('ezBall'), path=byId('ezPath');
-  if(ball&&path){
-    const len=path.getTotalLength(); let tw=null;
-    const play=k=>{
-      if(tw) tw.kill();
-      const o={t:0}, ez=k==='0'?'none':k==='2'?'bounce.out':'power3.out';
-      tw=gsap.to(o,{t:1,duration:2.2,ease:ez,repeat:-1,
-        onUpdate(){ const p=path.getPointAtLength(o.t*len);
-          ball.setAttribute('cx',p.x); ball.setAttribute('cy',p.y); }});
-    };
-    play('1');
-    document.querySelectorAll('.ezBtn').forEach(b=>b.onclick=()=>play(b.dataset.ez));
-  }
-  const dots=document.querySelector('.stgDots');
-  if(dots){
-    ScrollTrigger.create({trigger:dots,start:'top 82%',once:true,
-      onEnter:()=>gsap.to('.sdot',{opacity:1,y:-26,duration:.5,ease:'power3.out',stagger:.09,yoyo:true,repeat:1})});
-  }
-  const fdB=document.querySelector('.fdB');
-  if(fdB) gsap.fromTo(fdB,{opacity:0},{opacity:1,ease:'none',
-    scrollTrigger:{trigger:fdB,start:'top 88%',end:'top 42%',scrub:1}});
-  const mb=byId('morphBox');
-  if(mb) gsap.to(mb,{borderRadius:'50%',rotation:135,ease:'none',
-    scrollTrigger:{trigger:mb,start:'top 88%',end:'top 38%',scrub:1}});
-  const mt=byId('maskTxt');
-  if(mt) gsap.fromTo(mt,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',ease:'none',
-    scrollTrigger:{trigger:mt,start:'top 88%',end:'top 42%',scrub:1}});
-  const tc=byId('tiltCard');
-  if(tc){
-    const box=tc.parentElement;
-    box.addEventListener('pointermove',e=>{
-      const r=tc.getBoundingClientRect();
-      gsap.to(tc,{rotationX:((e.clientY-r.top)/r.height-.5)*-24,
-        rotationY:((e.clientX-r.left)/r.width-.5)*28,duration:.4,transformPerspective:700});
-    });
-    box.addEventListener('pointerleave',()=>gsap.to(tc,{rotationX:0,rotationY:0,duration:.7}));
-  }
-  document.querySelectorAll('.plxWrap').forEach(w=>{
-    w.querySelectorAll('.plx').forEach(el=>{
-      const f=parseFloat(el.dataset.p);
-      gsap.to(el,{y:-95*f,ease:'none',
-        scrollTrigger:{trigger:w,start:'top 92%',end:'top 32%',scrub:1}});
-    });
-  });
-  const zb=byId('zoomBox');
-  if(zb) gsap.fromTo(zb,{scale:.4},{scale:1.7,ease:'none',
-    scrollTrigger:{trigger:zb,start:'top 92%',end:'top 38%',scrub:1}});
 }
 
-/* ================= RESOURCES ================= */
-function initResources(){
-  const courses=['Motion Design Basics','Easing Masterclass','The 12 Principles','Scroll Choreography',
-    'Micro-interactions','Prototyping Motion','Timing & Spacing','Physics in UI','Storyboarding','Motion Portfolios'];
-  const sources=[['Easings.net','https://easings.net'],['Cubic-bezier.com','https://cubic-bezier.com'],
-    ['Material Motion','https://material.io'],['HIG — Motion','https://developer.apple.com/design/human-interface-guidelines/']];
-  byId('courseList').innerHTML=courses.map(c=>'<div class="lrow"><span class="dt"></span>'+c+'</div>').join('');
-  byId('sourceList').innerHTML=sources.map(s=>'<a class="lrow" href="'+s[1]+'" target="_blank" rel="noopener"><span class="dt"></span>'+s[0]+'<span class="vw">View →</span></a>').join('');
-  if(NO_ANIM) return;
-  document.querySelectorAll('#resources .row>span').forEach(s=>{
-    const f=parseFloat(s.dataset.rs);
-    gsap.fromTo(s,{x:130*f},{x:-170*f,ease:'none',
-      scrollTrigger:{trigger:'#resources',start:'top bottom',end:'bottom top',scrub:1}});
-  });
-  gsap.utils.toArray('#resLists .lrow').forEach(a=>{
-    gsap.from(a,{y:30,opacity:0,duration:.7,ease:'power3.out',
-      scrollTrigger:{trigger:a,start:'top 94%',once:true}});
-  });
-}
-
-/* ================= CHAPTER PILL ================= */
+/* ================= SECTION PILL ================= */
 function initPill(){
-  const pill=byId('chapPill'); if(!pill||NO_ANIM) return;
-  const secs=[['#hero','INTRODUCTION'],['#playground','PLAYGROUND'],['#chapIntro','TECHNIQUES'],
-    ...CHAPTERS.map(c=>['#ch-'+c.n,c.n+' '+c.name]),['#works','SELECTED WORK'],['#resources','RESOURCES']];
+  const pill=byId('chapPill'); if(!pill) return;
+  const secs=[['#hero','首页'],['#intro','简介'],['#works','作品'],['#portfolio','作品集'],['#about','联系']];
+  if(NO_ANIM){
+    /* scrollspy without the animation library */
+    const els=secs.map(([sel,name])=>[document.querySelector(sel),name]).filter(([el])=>el);
+    const onScroll=()=>{
+      let cur=els[0][1];
+      els.forEach(([el,name])=>{ if(el.getBoundingClientRect().top<=innerHeight*0.55) cur=name; });
+      pill.textContent=cur;
+    };
+    addEventListener('scroll',onScroll,{passive:true}); onScroll();
+    return;
+  }
   secs.forEach(([sel,name])=>{
     const el=document.querySelector(sel); if(!el) return;
     ScrollTrigger.create({trigger:el,start:'top 55%',end:'bottom 55%',
@@ -909,16 +839,98 @@ function initPill(){
   });
 }
 
+
+/* ================= REAL WORK IMAGES =================
+   图位 data-src 指向 assets/ 约定文件名；加载成功才贴图，
+   失败保持带页码的占位块。图片到位后只需把文件放进 assets/。 */
+function loadFigs(scope){
+  (scope || document).querySelectorAll('[data-src]').forEach(function(fig){
+    if(fig.dataset.loading) return; fig.dataset.loading = '1';
+    var img = new Image();
+    img.alt = fig.getAttribute('data-alt') || '';
+    img.loading = 'lazy';
+    img.style.opacity = '0';
+    img.onload = function(){ fig.classList.add('loaded'); img.style.opacity = '1'; };
+    img.onerror = function(){ img.remove(); delete fig.dataset.loading; };
+    fig.appendChild(img);
+    img.src = fig.getAttribute('data-src');
+  });
+}
+function initRealWork(){
+  /* 完整作品约125张：只先加载作品卡封面和已展开的目录，
+     其余目录点开时再加载，避免一进页面全下载 */
+  loadFigs(document.getElementById('works'));
+  var openCat = document.querySelector('.cat.open');
+  if(openCat) loadFigs(openCat);
+  var lb = byId('lightbox');
+  if(lb){
+    var lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.lbCap');
+    document.addEventListener('click', function(e){
+      var fig = e.target.closest ? e.target.closest('.gal figure.loaded') : null;
+      if(fig){
+        var im = fig.querySelector('img');
+        lbImg.src = im.src; lbImg.alt = im.alt;
+        var cap = fig.querySelector('figcaption');
+        lbCap.textContent = cap ? ('作品集 ' + cap.textContent) : '';
+        lb.classList.add('open'); document.body.classList.add('locked');
+      } else if(e.target === lb || e.target === lbImg){
+        lb.classList.remove('open'); document.body.classList.remove('locked');
+        lbImg.removeAttribute('src');
+      }
+    });
+    addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && lb.classList.contains('open')){
+        lb.classList.remove('open'); document.body.classList.remove('locked');
+      }
+    });
+  }
+}
+
+
+/* ================= CATALOG ACCORDION ================= */
+function initCatalog(){
+  var cats = document.querySelectorAll('.cat');
+  cats.forEach(function(cat){
+    var head = cat.querySelector('.catHead');
+    head.addEventListener('click', function(){
+      var willOpen = !cat.classList.contains('open');
+      cats.forEach(function(c){
+        c.classList.remove('open');
+        c.querySelector('.catHead').setAttribute('aria-expanded','false');
+      });
+      if(willOpen){
+        cat.classList.add('open');
+        head.setAttribute('aria-expanded','true');
+        loadFigs(cat);
+      }
+      if(window.ScrollTrigger) setTimeout(function(){ ScrollTrigger.refresh(); }, 650);
+    });
+  });
+  var tabs = document.querySelectorAll('.subTab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+      tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+      document.querySelectorAll('.subPanel').forEach(function(p){ p.hidden = true; });
+      var panel = byId('sub-' + tab.getAttribute('data-sub'));
+      if(panel){ panel.hidden = false; loadFigs(panel); }
+      if(window.ScrollTrigger) setTimeout(function(){ ScrollTrigger.refresh(); }, 80);
+    });
+  });
+}
+
 /* ================= INIT ================= */
 function initAll(){
   initHero();
-  initBowls();
-  initChapterIntro();
-  initChapterMotion();
-  initResources();
+  initRealWork();
+  initCatalog();
+  initReveal();
   initPill();
-  ScrollTrigger.refresh();
+  if(HAS_GSAP && window.ScrollTrigger) ScrollTrigger.refresh();
 }
+}
+if(document.readyState==='loading') addEventListener('DOMContentLoaded',__start);
+else __start();
 </script>
 </body>
 </html>
