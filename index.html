@@ -427,6 +427,14 @@ button{-webkit-tap-highlight-color:transparent}
   box-shadow:0 8px 22px rgba(33,26,19,.10)}
 #lightbox img{max-width:94vw;max-height:calc(100dvh - 40px);object-fit:contain}
 .gal figure,.gal img,.gal .slotTag{border-radius:10px}
+
+/* 评审全采纳批：首屏标题即显/小字不重叠/简介两栏 */
+#heroTitle{top:47%}
+#heroCap{top:calc(34% + 80px)}
+@media(max-width:640px){ #heroTitle{top:45%} #heroCap{top:calc(34% + 72px)} }
+#intro{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end}
+#intro .introSub{margin-top:0}
+@media(max-width:860px){ #intro{grid-template-columns:1fr;gap:20px} }
 </style>
 </head>
 <body>
@@ -476,27 +484,11 @@ setTimeout(function(){
   </h1>
   <div id="pills"></div>
   <div id="wipePanel">
-    <div class="mock" id="mock1">
-      <div class="bar"><i></i><i></i><i></i><div class="url">easing</div></div>
-      <div class="body"><div class="b"></div><div class="b"></div><div class="b"></div><div class="b"></div></div>
-      <div class="cap">EASING GIVES OBJECTS WEIGHT</div>
-    </div>
-    <div class="mock" id="mock2">
-      <div class="bar"><i></i><i></i><i></i><div class="url">delay</div></div>
-      <div class="body"><div class="b"></div><div class="b"></div><div class="b"></div><div class="b"></div></div>
-      <div class="cap">DELAY SEPARATES BLOCKS FROM EACH OTHER</div>
-    </div>
-    <div class="mock" id="mock3">
-      <div class="bar"><i></i><i></i><i></i><div class="url">parallax</div></div>
-      <div class="body"><div class="b"></div><div class="b"></div><div class="b"></div><div class="b"></div></div>
-      <div class="cap">LAYERS MOVE AT DIFFERENT SPEEDS</div>
-    </div>
     <div id="interactiveCard"><span>INTERACTIVE</span></div>
   </div>
 </section>
 
 <section id="intro">
-  <div class="kick rv">简介 — ABOUT</div>
   <h2 class="rv">品牌设计师出身，现在用 <em>AI 工具</em>独立做产品。</h2>
   <p class="introSub rv">不手写代码，靠 AI 工具链把产品从 0 做到上架。设计是老本行，AI 是新工具——下面这些，都是一个人做完的。</p>
 </section>
@@ -525,7 +517,6 @@ setTimeout(function(){
 </section>
 
 <section id="portfolio">
-  <div class="kick rv">设计作品 — PORTFOLIO</div>
   <h2 class="rv">设计老本行，<em>整本</em>搬上来。</h2>
   <p class="pfSub rv">按《齐雅轩作品集》完整版的目录排，点开每个目录展开看全套作品，顺序严格按作品集页码。图片为原图高清提取，点任意一张全屏看大图。</p>
 
@@ -827,43 +818,32 @@ function initHero(){
   gsap.timeline()
     .to('#heroLine',{scaleX:1,duration:.9,ease:'power3.inOut'})
     .from('#ring',{scale:0,duration:.7,ease:'back.out(1.8)'},'-=.55')
-    .from('#heroCap',{opacity:0,y:18,duration:.6,ease:'power2.out'},'-=.4');
-  const tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=180%',pin:true,scrub:1}});
-  /* 1 — caption scrambles, giant title slides in */
-  tl.add(()=>{ const c=byId('heroCap'); if(c) scramble(c,'7I7I — AI 开发者 · 用 AI 工具独立开发产品'); },0.3)
-    /* giant title decodes from scramble instead of a plain slide-up */
-    .add(()=>{ document.querySelectorAll('#heroTitle .l>span').forEach((s,i)=>{
-        if(s.dataset.scrambled) return; s.dataset.scrambled='1';
-        const orig=s.textContent, chars='!<>-_\\/[]{}=+*^?#________';
-        s.textContent=orig.split('').map(ch=> ch===' ' ? ' ' : chars[Math.floor(Math.random()*chars.length)]).join('');
-        gsap.set(s,{y:0});
-        setTimeout(()=>scramble(s,orig), i*240);
-      }); },0.5);
-  /* 2 — pills hang in, pendulum sway, title drifts up faster than line */
-  tl.to('#pills',{opacity:1,duration:.5},1.5)
-    .to('#heroTitle',{y:-160,duration:1.2,ease:'none'},1.5)
-    .to('#heroLine',{y:-60,duration:1.2,ease:'none'},1.5)
-    .to('#ring',{y:120,opacity:0,duration:.6},1.7);
+    .from('#heroCap',{opacity:0,y:18,duration:.6,ease:'power2.out'},'-=.4')
+    .add(()=>{ document.querySelectorAll('#heroTitle .l>span').forEach((sp,i)=>{
+        if(sp.dataset.scrambled) return; sp.dataset.scrambled='1';
+        const orig=sp.textContent, chars='!<>-_\\/[]{}=+*^?#________';
+        sp.textContent=orig.split('').map(ch=> ch===' ' ? ' ' : chars[Math.floor(Math.random()*chars.length)]).join('');
+        gsap.set(sp,{y:0});
+        setTimeout(()=>scramble(sp,orig), i*240);
+      }); },'-=.3');
+  const tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=120%',pin:true,scrub:1}});
+  /* pills hang in, title drifts up */
+  tl.to('#pills',{opacity:1,duration:.5},0.2)
+    .to('#heroTitle',{y:-90,duration:1,ease:'none'},0.2)
+    .to('#heroLine',{y:-40,duration:1,ease:'none'},0.2)
+    .to('#ring',{y:120,opacity:0,duration:.5},0.4)
+    .to('#heroCap',{opacity:0,duration:.4},0.6);
   document.querySelectorAll('.pillH').forEach(p=>{
     const dir=parseFloat(p.dataset.sw), f=parseFloat(p.dataset.f);
-    tl.to(p,{rotation:dir*14*f,duration:1.1,ease:'none'},1.5);
-    tl.to(p,{y:-90*f,duration:1.1,ease:'none'},1.5);
+    tl.to(p,{rotation:dir*14*f,duration:1,ease:'none'},0.2);
+    tl.to(p,{y:-90*f,duration:1,ease:'none'},0.2);
   });
-  /* 3 — title scrubbed out to the left */
-  tl.to('#heroTitle',{xPercent:-115,duration:1,ease:'none'},2.9)
-    .to('#pills',{opacity:0,duration:.5},2.9)
-    .to('#heroCap',{opacity:0,duration:.4},2.9);
-  /* 4 — white panel wipes in from left */
-  tl.to('#wipePanel',{scaleX:1,duration:.7,ease:'none'},3.7);
-  /* 5 — mockup sequence */
-  ['#mock1','#mock2','#mock3'].forEach((m,i)=>{
-    const t=4.4+i*.75;
-    tl.fromTo(m,{opacity:0,y:60},{opacity:1,y:0,duration:.4},t)
-      .to(m,{opacity:0,y:-40,duration:.3},t+.55);
-  });
-  /* 6 — INTERACTIVE card */
-  tl.to('#interactiveCard',{opacity:1,duration:.4},6.6)
-    .to({},{duration:.5});
+  /* title scrubbed out, panel wipes in, INTERACTIVE */
+  tl.to('#heroTitle',{xPercent:-115,duration:.8,ease:'none'},1.5)
+    .to('#pills',{opacity:0,duration:.4},1.5)
+    .to('#wipePanel',{scaleX:1,duration:.6,ease:'none'},2.2)
+    .to('#interactiveCard',{opacity:1,duration:.4},2.9)
+    .to({},{duration:.4});
 }
 
 /* ================= REVEAL ================= */
