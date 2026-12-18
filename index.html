@@ -393,6 +393,26 @@ footer .meta a{word-break:break-all}
 .gal figure{padding-bottom:0}
 .gal img{height:100%}
 .gal .slotTag{inset:0}
+
+/* 反重力评审落地 (2026-12-18)：原比例不裁切/看图器翻页/分栏/圆角收小/移动端灰态 */
+.gal img{object-fit:contain}
+.gal figure,.gal img,.gal .slotTag{border-radius:14px}
+@media(max-width:860px){ .gal figure,.gal img,.gal .slotTag{border-radius:10px} }
+.lbBtn{position:absolute;z-index:2;width:52px;height:52px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;
+  font-size:30px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.lbClose{top:20px;right:20px;font-size:26px}
+.lbPrev{left:20px;top:50%;transform:translateY(-50%)}
+.lbNext{right:20px;top:50%;transform:translateY(-50%)}
+@media(max-width:640px){ .lbBtn{width:44px;height:44px} .lbPrev{left:10px} .lbNext{right:10px} }
+.wkCols{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;margin-top:8px}
+.wkSide .wkRow:first-child{border-top:none;padding-top:4px}
+@media(max-width:860px){ .wkCols{grid-template-columns:1fr;gap:10px} }
+button{-webkit-tap-highlight-color:transparent}
+.catHead,.subTab{outline:none}
+.subTabs{margin-left:auto;margin-right:auto}
+.gal .slotTag{background:linear-gradient(135deg,var(--gc,#efe9da),rgba(255,253,246,.85))}
 </style>
 </head>
 <body>
@@ -475,10 +495,17 @@ setTimeout(function(){
     <article class="wkCard rv" style="--wc:#F0B7A6">
       <div class="wkNum">01</div>
       <h3>AI猫咪翻译<small>AI Cat Translator · iOS 出海</small></h3>
-      <p class="wkPitch">一人公司独立开发的 iOS 出海 App：需求、设计、开发对接、上架、运营，全流程一个人包办，靠 AI 工具链把产品从 0 做到上架。</p>
-      <div class="wkRow"><b>状态</b>已上架 App Store，海内外均可下载</div>
-      <div class="wkRow"><b>模式</b>$3/月、$23/年两档订阅；零推广，靠自然流量</div>
-      <div class="wkTag"><span>0 → 1 · 已上架</span></div>
+      <div class="wkCols">
+        <div class="wkMain">
+          <p class="wkPitch">一人公司独立开发的 iOS 出海 App：需求、设计、开发对接、上架、运营，全流程一个人包办，靠 AI 工具链把产品从 0 做到上架。</p>
+          <div class="wkTag"><span>0 → 1 · 已上架</span></div>
+        </div>
+        <div class="wkSide">
+          <div class="wkRow"><b>状态</b>已上架 App Store，海内外均可下载</div>
+          <div class="wkRow"><b>模式</b>$3/月、$23/年两档订阅；零推广，靠自然流量</div>
+          <div class="wkRow"><b>做法</b>不手写代码，AI 工具链全流程</div>
+        </div>
+      </div>
     </article>
   </div>
 </section>
@@ -487,10 +514,6 @@ setTimeout(function(){
   <div class="kick rv">设计作品 — PORTFOLIO</div>
   <h2 class="rv">设计老本行，<em>整本</em>搬上来。</h2>
   <p class="pfSub rv">按《齐雅轩作品集》完整版的目录排，点开每个目录展开看全套作品，顺序严格按作品集页码。图片为原图高清提取，点任意一张全屏看大图。</p>
-  <div class="marquee" aria-hidden="true"><div class="track">
-    <span><b>01</b> Logo &amp; 字体</span><span><b>02</b> 品牌设计</span><span><b>野营轩地</b> CAMPINGP VILION</span><span><b>寅旺</b> 中华炒货</span><span><b>03</b> 药融云 IP</span><span><b>云蜜</b> YUNMI</span><span><b>04</b> 海报设计</span><span>真实作品 · REAL WORK</span>
-    <span><b>01</b> Logo &amp; 字体</span><span><b>02</b> 品牌设计</span><span><b>野营轩地</b> CAMPINGP VILION</span><span><b>寅旺</b> 中华炒货</span><span><b>03</b> 药融云 IP</span><span><b>云蜜</b> YUNMI</span><span><b>04</b> 海报设计</span><span>真实作品 · REAL WORK</span>
-  </div></div>
 
   <div class="cat open" id="cat-logo">
     <button class="catHead" aria-expanded="true" aria-controls="panel-logo">
@@ -678,7 +701,7 @@ setTimeout(function(){
   </div>
 </section>
 
-<div id="lightbox" role="dialog" aria-label="大图预览"><img alt=""><div class="lbCap"></div></div>
+<div id="lightbox" role="dialog" aria-label="大图预览"><img alt=""><button class="lbBtn lbClose" aria-label="关闭">×</button><button class="lbBtn lbPrev" aria-label="上一张">‹</button><button class="lbBtn lbNext" aria-label="下一张">›</button></div>
 
 <footer id="about">
   <div class="aboutKick rv">联系 — CONTACT</div>
@@ -790,7 +813,7 @@ function initHero(){
     .to('#heroLine',{scaleX:1,duration:.9,ease:'power3.inOut'})
     .from('#ring',{scale:0,duration:.7,ease:'back.out(1.8)'},'-=.55')
     .from('#heroCap',{opacity:0,y:18,duration:.6,ease:'power2.out'},'-=.4');
-  const tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=600%',pin:true,scrub:1}});
+  const tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=180%',pin:true,scrub:1}});
   /* 1 — caption scrambles, giant title slides in */
   tl.add(()=>{ const c=byId('heroCap'); if(c) scramble(c,'7I7I — AI 开发者 · 用 AI 工具独立开发产品'); },0.3)
     /* giant title decodes from scramble instead of a plain slide-up */
@@ -870,7 +893,7 @@ function loadFigs(scope){
     img.alt = fig.getAttribute('data-alt') || '';
     img.loading = 'lazy';
     img.style.opacity = '0';
-    img.onload = function(){ fig.classList.add('loaded'); img.style.opacity = '1'; };
+    img.onload = function(){ fig.classList.add('loaded'); img.style.opacity = '1'; if(img.naturalWidth) fig.style.aspectRatio = img.naturalWidth + '/' + img.naturalHeight; };
     img.onerror = function(){ img.remove(); delete fig.dataset.loading; };
     fig.appendChild(img);
     img.src = fig.getAttribute('data-src');
@@ -884,25 +907,47 @@ function initRealWork(){
   if(openCat) loadFigs(openCat);
   var lb = byId('lightbox');
   if(lb){
-    var lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.lbCap');
+    var lbImg = lb.querySelector('img');
+    var lbFigs = [], lbIdx = 0;
+    function lbShow(i){
+      if(!lbFigs.length) return;
+      lbIdx = (i + lbFigs.length) % lbFigs.length;
+      var fig = lbFigs[lbIdx];
+      loadFigs(fig.parentElement);
+      lbImg.src = fig.getAttribute('data-src');
+      lbImg.alt = fig.getAttribute('data-alt') || '';
+    }
+    function lbClose(){
+      lb.classList.remove('open'); document.body.classList.remove('locked');
+      lbImg.removeAttribute('src');
+    }
     document.addEventListener('click', function(e){
+      if(e.target.closest && e.target.closest('.lbClose')){ lbClose(); return; }
+      if(e.target.closest && e.target.closest('.lbPrev')){ lbShow(lbIdx - 1); return; }
+      if(e.target.closest && e.target.closest('.lbNext')){ lbShow(lbIdx + 1); return; }
       var fig = e.target.closest ? e.target.closest('.gal figure.loaded') : null;
       if(fig){
-        var im = fig.querySelector('img');
-        lbImg.src = im.src; lbImg.alt = im.alt;
-        var cap = fig.querySelector('figcaption');
-        lbCap.textContent = cap ? ('作品集 ' + cap.textContent) : '';
+        var scope = fig.closest('.subPanel') || fig.closest('.cat');
+        lbFigs = Array.prototype.slice.call(scope.querySelectorAll('.gal figure'));
+        lbShow(lbFigs.indexOf(fig));
         lb.classList.add('open'); document.body.classList.add('locked');
-      } else if(e.target === lb || e.target === lbImg){
-        lb.classList.remove('open'); document.body.classList.remove('locked');
-        lbImg.removeAttribute('src');
+      } else if(e.target === lb){
+        lbClose();
       }
     });
     addEventListener('keydown', function(e){
-      if(e.key === 'Escape' && lb.classList.contains('open')){
-        lb.classList.remove('open'); document.body.classList.remove('locked');
-      }
+      if(!lb.classList.contains('open')) return;
+      if(e.key === 'Escape') lbClose();
+      else if(e.key === 'ArrowLeft') lbShow(lbIdx - 1);
+      else if(e.key === 'ArrowRight') lbShow(lbIdx + 1);
     });
+    var touchX = null;
+    lb.addEventListener('touchstart', function(e){ touchX = e.touches[0].clientX; }, {passive:true});
+    lb.addEventListener('touchend', function(e){
+      if(touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX; touchX = null;
+      if(Math.abs(dx) > 48) lbShow(lbIdx + (dx < 0 ? 1 : -1));
+    }, {passive:true});
   }
 }
 
@@ -952,7 +997,7 @@ function preloadFirsts(){
           first.dataset.loading = '1';
           var img = new Image(); img.alt = first.getAttribute('data-alt') || '';
           img.style.opacity = '0';
-          img.onload = function(){ first.classList.add('loaded'); img.style.opacity = '1'; };
+          img.onload = function(){ first.classList.add('loaded'); img.style.opacity = '1'; if(img.naturalWidth) first.style.aspectRatio = img.naturalWidth + '/' + img.naturalHeight; };
           img.onerror = function(){ img.remove(); delete first.dataset.loading; };
           first.appendChild(img); img.src = first.getAttribute('data-src');
         }
