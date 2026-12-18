@@ -487,7 +487,6 @@ setTimeout(function(){
     <span class="l"><span>IS THE</span></span>
     <span class="l"><span>INTERFACE</span></span>
   </h1>
-  <div id="pills"></div>
   <div id="wipePanel">
     <div id="interactiveCard"><span>INTERACTIVE</span></div>
   </div>
@@ -778,76 +777,30 @@ const byId = id => document.getElementById(id);
 })();
 
 /* ================= HERO ================= */
-function buildPills(){
-  const host=byId('pills');
-  const defs=[
-    {w:150,h:64,t:'MOTION',x:'12%',len:190},
-    {w:190,h:72,t:'SCROLL',x:'38%',len:260},
-    {w:130,h:60,t:'PLAY',x:'64%',len:150},
-    {w:170,h:68,t:'RHYTHM',x:'82%',len:220},
-  ];
-  host.innerHTML=defs.map((d,i)=>
-    '<div class="pillH" data-sw="'+(i%2?1:-1)+'" data-f="'+(0.7+i*0.25)+'" style="left:'+d.x+'">'
-    +'<div class="pillSwing"><span class="str" style="height:'+d.len+'px"></span>'
-    +'<span class="bd" style="width:'+d.w+'px;height:'+d.h+'px">'+d.t+'</span></div></div>').join('');
-}
-function scramble(el,txt){
-  const chars='!<>-_\\/[]{}=+*^?#________';
-  let frame=0; const total=Math.max(24,txt.length*2);
-  const iv=setInterval(()=>{
-    frame++;
-    el.textContent=txt.split('').map((ch,i)=>{
-      if(ch===' ') return ' ';
-      if(i<frame/2) return ch;
-      return chars[Math.floor(Math.random()*chars.length)];
-    }).join('');
-    if(frame>=total){ el.textContent=txt; clearInterval(iv); }
-  },28);
-}
 function initHero(){
-  buildPills();
   if(NO_ANIM){
     byId('heroLine').style.transform='scaleX(1)';
     document.querySelectorAll('#heroTitle .l>span').forEach(el=>{ el.style.transform='translateY(0)'; });
-    byId('pills').style.opacity='1';
     return;
   }
   /* ring draggable */
   if(window.Draggable) Draggable.create('#ring',{type:'x,y',bounds:'#hero',inertia:false,
     onPress(){ gsap.to('#ring',{scale:1.25,duration:.25}); },
     onRelease(){ gsap.to('#ring',{scale:1,duration:.4,ease:'elastic.out(1,.5)'}); }});
-  /* continuous gentle pendulum sway on the hanging pills (inner wrapper,
-     so it never fights the scrubbed rotation on .pillH) */
-  document.querySelectorAll('.pillSwing').forEach((sw,i)=>{
-    gsap.to(sw,{rotation:i%2?5:-5,duration:1.7+i*0.35,yoyo:true,repeat:-1,ease:'sine.inOut'});
-  });
   /* intro on load: line + ring + caption visible immediately (not scrubbed) */
   gsap.timeline()
     .to('#heroLine',{scaleX:1,duration:.9,ease:'power3.inOut'})
     .from('#ring',{scale:0,duration:.7,ease:'back.out(1.8)'},'-=.55')
     .from('#heroCap',{opacity:0,y:18,duration:.6,ease:'power2.out'},'-=.4')
-    .add(()=>{ document.querySelectorAll('#heroTitle .l>span').forEach((sp,i)=>{
-        if(sp.dataset.scrambled) return; sp.dataset.scrambled='1';
-        const orig=sp.textContent, chars='!<>-_\\/[]{}=+*^?#________';
-        sp.textContent=orig.split('').map(ch=> ch===' ' ? ' ' : chars[Math.floor(Math.random()*chars.length)]).join('');
-        gsap.set(sp,{y:0});
-        setTimeout(()=>scramble(sp,orig), i*240);
-      }); },'-=.3');
+    .from('#heroTitle .l>span',{yPercent:110,duration:.9,stagger:.12,ease:'power3.out'},'-=.3');
   const tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=120%',pin:true,scrub:1}});
-  /* pills hang in, title drifts up */
-  tl.fromTo('#pills',{opacity:0},{opacity:1,duration:.5},0.2)
-    .to('#heroTitle',{y:-90,duration:1,ease:'none'},0.2)
+  /* title drifts up */
+  tl.to('#heroTitle',{y:-90,duration:1,ease:'none'},0.2)
     .to('#heroLine',{y:-40,duration:1,ease:'none'},0.2)
     .to('#ring',{y:120,opacity:0,duration:.5},0.4)
     .to('#heroCap',{opacity:0,duration:.4},0.6);
-  document.querySelectorAll('.pillH').forEach(p=>{
-    const dir=parseFloat(p.dataset.sw), f=parseFloat(p.dataset.f);
-    tl.to(p,{rotation:dir*14*f,duration:1,ease:'none'},0.2);
-    tl.to(p,{y:-90*f,duration:1,ease:'none'},0.2);
-  });
   /* title scrubbed out, panel wipes in, INTERACTIVE */
   tl.to('#heroTitle',{xPercent:-115,duration:.8,ease:'none'},1.5)
-    .to('#pills',{opacity:0,duration:.4},1.5)
     .to('#wipePanel',{scaleX:1,duration:.6,ease:'none'},2.2)
     .to('#interactiveCard',{opacity:1,duration:.4},2.9)
     .to({},{duration:.4});
