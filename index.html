@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -413,6 +413,20 @@ button{-webkit-tap-highlight-color:transparent}
 .catHead,.subTab{outline:none}
 .subTabs{margin-left:auto;margin-right:auto}
 .gal .slotTag{background:linear-gradient(135deg,var(--gc,#efe9da),rgba(255,253,246,.85))}
+
+/* 评审第二批：hover隔离/焦点环/菜单矮屏/收起按钮/看图器长图 */
+@media(hover:none){ .catHead:hover .catTitle{opacity:1} }
+.catHead:focus-visible,.subTab:focus-visible,.lbBtn:focus-visible,.catClose:focus-visible{
+  outline:2px solid var(--accent,#ec691d);outline-offset:3px}
+#menu{overflow-y:auto}
+#menu a{font-size:clamp(26px,4.2vw,52px)}
+.catClose{display:block;margin:36px auto 6px;padding:12px 28px;border-radius:99px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.55);color:var(--ink);
+  font-size:14px;font-weight:700;letter-spacing:2px;
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+  box-shadow:0 8px 22px rgba(33,26,19,.10)}
+#lightbox img{max-width:94vw;max-height:calc(100dvh - 40px);object-fit:contain}
+.gal figure,.gal img,.gal .slotTag{border-radius:10px}
 </style>
 </head>
 <body>
@@ -601,6 +615,7 @@ setTimeout(function(){
       </div>
       </div>
       <div class="subPanel" id="sub-yinwang" hidden>
+      <div class="segHead"><h4>寅旺 · 中华炒货</h4><span class="subMeta">YINWANG</span></div>
       <div class="gal">
         <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p060.jpg" data-alt="设计作品"><span class="slotTag"></span></figure>
         <figure style="--gc:#f3e0d8" data-src="assets/portfolio/02-brand-yinwang/p061.jpg" data-alt="设计作品"><span class="slotTag"></span></figure>
@@ -727,14 +742,14 @@ const byId = id => document.getElementById(id);
   document.body.classList.add('locked');
   if(NO_ANIM){ window.__loaderDone=true; loader.style.display='none'; document.body.classList.remove('locked'); initAll(); return; }
   const o={v:0};
-  gsap.to(o,{v:100,duration:1.4,ease:'power2.inOut',
+  gsap.to(o,{v:100,duration:0.5,ease:'power2.inOut',
     onUpdate(){ pct.textContent=Math.round(o.v); bar.style.transform='scaleX('+(o.v/100)+')'; },
     onComplete(){
       window.__loaderDone=true;
       /* iris reveal: clip circle expand */
       gsap.set(loader,{clipPath:'circle(0% at 50% 45%)'});
       loader.style.background='transparent'; loader.innerHTML='';
-      gsap.to(loader,{clipPath:'circle(140% at 50% 45%)',duration:1.1,ease:'power3.inOut',
+      gsap.to(loader,{clipPath:'circle(140% at 50% 45%)',duration:0.6,ease:'power3.inOut',
         onStart(){ document.body.classList.remove('locked'); initAll(); },
         onComplete(){ window.__loaderDone=true; loader.style.display='none'; }});
     }});
@@ -954,6 +969,19 @@ function initRealWork(){
 
 /* ================= CATALOG ACCORDION ================= */
 function initCatalog(){
+  document.querySelectorAll('.cat').forEach(function(cat){
+    var inner = cat.querySelector('.catInner');
+    if(!inner || inner.querySelector('.catClose')) return;
+    var btn = document.createElement('button');
+    btn.className = 'catClose'; btn.type = 'button'; btn.textContent = '收起本目录 ↑';
+    btn.addEventListener('click', function(){
+      cat.classList.remove('open');
+      cat.querySelector('.catHead').setAttribute('aria-expanded','false');
+      window.scrollTo({top: cat.offsetTop - 70, behavior:'smooth'});
+      if(window.ScrollTrigger) setTimeout(function(){ ScrollTrigger.refresh(); }, 650);
+    });
+    inner.appendChild(btn);
+  });
   var cats = document.querySelectorAll('.cat');
   cats.forEach(function(cat){
     var head = cat.querySelector('.catHead');
@@ -979,6 +1007,10 @@ function initCatalog(){
       document.querySelectorAll('.subPanel').forEach(function(p){ p.hidden = true; });
       var panel = byId('sub-' + tab.getAttribute('data-sub'));
       if(panel){ panel.hidden = false; loadFigs(panel); }
+      var brandCat = byId('cat-brand');
+      if(brandCat && window.scrollY > brandCat.offsetTop + 120){
+        window.scrollTo({top: brandCat.offsetTop - 70, behavior:'smooth'});
+      }
       if(window.ScrollTrigger) setTimeout(function(){ ScrollTrigger.refresh(); }, 80);
     });
   });
