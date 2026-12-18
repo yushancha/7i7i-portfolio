@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
 <title>7i7i — AI 开发者</title>
 <meta name="description" content="7i7i，AI 开发者。用 AI 工具独立开发产品，App 已上架 App Store。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -373,6 +374,20 @@ footer .meta a{word-break:break-all}
 .wkGrid.single h3{font-size:clamp(34px,5vw,56px)}
 .wkGrid.single .wkPitch{font-size:18px;max-width:760px}
 @media(max-width:860px){ .wkGrid.single .wkCard{padding:30px} }
+
+/* 验收修正：页码牌移到图下方不挡作品字；强制浅色防深色模式把标题压黑；
+   窄高屏第一屏小字不压大标题 */
+:root{color-scheme:light}
+.gal figure{padding-bottom:36px;background:none;border:none;box-shadow:none;overflow:visible}
+.gal img{height:calc(100% - 36px);border-radius:24px;box-shadow:0 12px 32px rgba(33,26,19,.10)}
+.gal .slotTag{inset:0 0 36px 0;border-radius:24px;
+  background:linear-gradient(135deg,var(--gc,#e8e2d4),rgba(255,255,255,.6))}
+.gal figcaption{left:6px;bottom:6px;background:none;border:none;backdrop-filter:none;
+  -webkit-backdrop-filter:none;color:var(--mut);padding:0}
+@media(max-width:640px){
+  #heroCap{top:calc(34% + 72px);font-size:12px;padding:0 16px}
+  .gal img,.gal .slotTag{border-radius:16px}
+}
 </style>
 </head>
 <body>
@@ -919,11 +934,35 @@ function initCatalog(){
   });
 }
 
+
+function preloadFirsts(){
+  var pf = byId('portfolio'); if(!pf || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(es){
+    if(es.some(function(e){ return e.isIntersecting; })){
+      io.disconnect();
+      ['#cat-logo','#sub-yeying','#sub-yinwang','#cat-yunmi','#cat-poster'].forEach(function(sel){
+        var scope = document.querySelector(sel); if(!scope) return;
+        var first = scope.querySelector('figure[data-src]');
+        if(first && !first.dataset.loading){
+          first.dataset.loading = '1';
+          var img = new Image(); img.alt = first.getAttribute('data-alt') || '';
+          img.style.opacity = '0';
+          img.onload = function(){ first.classList.add('loaded'); img.style.opacity = '1'; };
+          img.onerror = function(){ img.remove(); delete first.dataset.loading; };
+          first.appendChild(img); img.src = first.getAttribute('data-src');
+        }
+      });
+    }
+  }, {rootMargin:'600px'});
+  io.observe(pf);
+}
+
 /* ================= INIT ================= */
 function initAll(){
   initHero();
   initRealWork();
   initCatalog();
+  preloadFirsts();
   initReveal();
   initPill();
   if(HAS_GSAP && window.ScrollTrigger) ScrollTrigger.refresh();
