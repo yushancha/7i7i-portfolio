@@ -488,6 +488,21 @@ setTimeout(function(){
     <span class="l"><span>INTERFACE</span></span>
   </h1>
   <div id="wipePanel">
+    <div class="mock" id="mock1">
+      <div class="bar"><i></i><i></i><i></i><div class="url">demo - easing</div></div>
+      <div class="body"><div class="b"></div><div class="b"></div><div class="b"></div><div class="b"></div></div>
+      <div class="cap">EASING GIVES OBJECTS WEIGHT</div>
+    </div>
+    <div class="mock" id="mock2">
+      <div class="bar"><i></i><i></i><i></i><div class="url">demo - delay</div></div>
+      <div class="body"><div class="b"></div><div class="b"></div><div class="b"></div><div class="b"></div></div>
+      <div class="cap">DELAY SEPARATES BLOCKS FROM EACH OTHER</div>
+    </div>
+    <div class="mock" id="mock3">
+      <div class="bar"><i></i><i></i><i></i><div class="url">demo - parallax</div></div>
+      <div class="body"><div class="b"></div><div class="b"></div><div class="b"></div><div class="b"></div></div>
+      <div class="cap">LAYERS MOVE AT DIFFERENT SPEEDS</div>
+    </div>
     <div id="interactiveCard"><span>INTERACTIVE</span></div>
   </div>
 </section>
@@ -793,7 +808,7 @@ function initHero(){
     .from('#ring',{scale:0,duration:.7,ease:'back.out(1.8)'},'-=.55')
     .from('#heroCap',{opacity:0,y:18,duration:.6,ease:'power2.out'},'-=.4')
     .from('#heroTitle .l>span',{yPercent:110,duration:.9,stagger:.12,ease:'power3.out'},'-=.3');
-  const tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=120%',pin:true,scrub:1}});
+  const tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=220%',pin:true,scrub:1}});
   /* title drifts up */
   tl.to('#heroTitle',{y:-90,duration:1,ease:'none'},0.2)
     .to('#heroLine',{y:-40,duration:1,ease:'none'},0.2)
@@ -801,8 +816,9 @@ function initHero(){
     .to('#heroCap',{opacity:0,duration:.4},0.6);
   /* title scrubbed out, panel wipes in, INTERACTIVE */
   tl.to('#heroTitle',{xPercent:-115,duration:.8,ease:'none'},1.5)
-    .to('#wipePanel',{scaleX:1,duration:.6,ease:'none'},2.2)
-    .to('#interactiveCard',{opacity:1,duration:.4},2.9)
+    .to('#wipePanel',{scaleX:1,duration:.6,ease:'none'},2.2);
+  ['#mock1','#mock2','#mock3'].forEach((m,i)=>{const t=2.9+i*.75;tl.fromTo(m,{opacity:0,y:60},{opacity:1,y:0,duration:.4},t).to(m,{opacity:0,y:-40,duration:.3},t+.55);});
+  tl.to('#interactiveCard',{opacity:1,duration:.4},5.2)
     .to({},{duration:.4});
 }
 
