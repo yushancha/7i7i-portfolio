@@ -3,7 +3,6 @@
 单文件网站：`index.html`（内含 CSS + JS，GSAP 走 CDN）。改完推送到 `main`，Vercel 自动部署。
 
 - 玻璃版（本仓库部署）：https://7i7i-portfolio-yushanchas-projects.vercel.app
-- 原版（另一个仓库 7i7i-portfolio-original）：https://portfolio-original-yushanchas-projects.vercel.app
 
 ## 给 AI 编辑器（Antigravity / Codex 等）的约束
 
@@ -22,4 +21,3 @@ git clone https://github.com/yushancha/7i7i-portfolio.git
 git add index.html && git commit -m "优化说明" && git push
 # Vercel 自动部署，约 1 分钟后刷新玻璃版链接
 ```
-
