@@ -1,4 +1,4 @@
-# 7i7i — AI 开发者 · 个人作品站
+# 7i7i 作品站 · 玻璃版
 
 单文件网站：`index.html`（内含 CSS + JS，GSAP 走 CDN）。改完推送到 `main`，Vercel 自动部署。
 
